@@ -1858,6 +1858,19 @@
         "category": "business-operations",
         "url": "/en/insights/business-operations/draft-files-version-history-ai-agent-knowledge"
       }
+    },
+    {
+      "translationId": "ai-time-saved-who-owns",
+      "vi": {
+        "slug": "ai-lam-nhanh-gap-doi-thoi-gian-tiet-kiem-thuoc-ve-ai",
+        "category": "trending",
+        "url": "/insights/trending/ai-lam-nhanh-gap-doi-thoi-gian-tiet-kiem-thuoc-ve-ai"
+      },
+      "en": {
+        "slug": "ai-doubled-my-speed-who-owns-the-time-saved",
+        "category": "trending",
+        "url": "/en/insights/trending/ai-doubled-my-speed-who-owns-the-time-saved"
+      }
     }
   ]
 }
