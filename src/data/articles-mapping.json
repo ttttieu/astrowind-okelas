@@ -1871,6 +1871,19 @@
         "category": "trending",
         "url": "/en/insights/trending/ai-doubled-my-speed-who-owns-the-time-saved"
       }
+    },
+    {
+      "translationId": "information-context-loss-amplification",
+      "vi": {
+        "slug": "thong-tin-dung-nhung-mat-ngu-canh-thanh-khung-hoang",
+        "category": "trending",
+        "url": "/insights/trending/thong-tin-dung-nhung-mat-ngu-canh-thanh-khung-hoang"
+      },
+      "en": {
+        "slug": "accurate-internal-information-lost-context-becomes-crisis",
+        "category": "trending",
+        "url": "/en/insights/trending/accurate-internal-information-lost-context-becomes-crisis"
+      }
     }
   ]
 }
