@@ -1884,6 +1884,19 @@
         "category": "trending",
         "url": "/en/insights/trending/accurate-internal-information-lost-context-becomes-crisis"
       }
+    },
+    {
+      "translationId": "material-legal-status-cross-system-control",
+      "vi": {
+        "slug": "du-sop-erp-qa-qc-van-khong-biet-minh-lam-sai",
+        "category": "trending",
+        "url": "/insights/trending/du-sop-erp-qa-qc-van-khong-biet-minh-lam-sai"
+      },
+      "en": {
+        "slug": "sops-erp-qa-qc-in-place-still-not-knowing-whats-wrong",
+        "category": "trending",
+        "url": "/en/insights/trending/sops-erp-qa-qc-in-place-still-not-knowing-whats-wrong"
+      }
     }
   ]
 }
