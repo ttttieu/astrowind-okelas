@@ -1,0 +1,129 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  overload: { lead: string; sources: string[]; gap: string };
+  ai: { title: string; scale: string; but: string; nots: string[]; key: string[] };
+  symptoms: { lead: string; items: string[] };
+  root: { lead: string[]; statement: string; closing: string };
+}
+
+const { overload, ai, symptoms, root } = Astro.props;
+
+const sourceIcons = [
+  'tabler:file-description',
+  'tabler:table',
+  'tabler:message-circle',
+  'tabler:camera',
+  'tabler:mail',
+];
+const card = 'rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+const iconBadge =
+  'flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary/25 dark:text-blue-200';
+const block = 'mt-16 md:mt-24';
+---
+
+<div class="mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+  <section>
+    <p class="mx-auto max-w-2xl text-center text-lg">{overload.lead}</p>
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2 md:grid-cols-5">
+      {
+        overload.sources.map((source, i) => (
+          <li class={`${card} flex items-center gap-3 p-4 md:flex-col md:text-center`}>
+            <span class={iconBadge}>
+              <Icon name={sourceIcons[i]} class="h-5 w-5" />
+            </span>
+            <span class="font-medium">{source}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="flex justify-center py-4 text-primary dark:text-blue-300" aria-hidden="true">
+      <Icon name="tabler:arrow-big-down-lines" class="h-10 w-10" />
+    </div>
+    <p
+      class="mx-auto max-w-3xl rounded-2xl border-2 border-dashed border-primary/50 p-6 text-center text-xl font-semibold text-heading md:text-2xl"
+    >
+      {overload.gap}
+    </p>
+  </section>
+
+  <section class={block}>
+    <h2
+      class="mx-auto max-w-3xl text-balance text-center font-heading text-2xl font-bold tracking-tighter text-heading md:text-3xl"
+    >
+      {ai.title}
+    </h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <div class={`${card} p-6 md:p-8`}>
+        <div class="flex items-center gap-4 text-primary dark:text-blue-300" aria-hidden="true">
+          <Icon name="tabler:users" class="h-9 w-9" />
+          <Icon name="tabler:arrow-right" class="h-6 w-6" />
+          <span class="flex">
+            {[0, 1, 2, 3, 4].map(() => <Icon name="tabler:file-text" class="-ml-2 h-10 w-10 first:ml-0" />)}
+          </span>
+        </div>
+        <p class="mt-6 text-lg">{ai.scale}</p>
+      </div>
+      <div class={`${card} p-6 md:p-8`}>
+        <p class="text-lg">{ai.but}</p>
+        <ul class="mt-4 space-y-3">
+          {
+            ai.nots.map((item) => (
+              <li class="flex gap-3">
+                <Icon name="tabler:x" class="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
+                <span class="font-medium">{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    <p
+      class="mt-6 rounded-2xl bg-blue-50 p-6 text-center text-xl font-bold text-heading dark:bg-slate-800 md:p-8 md:text-2xl"
+    >
+      {ai.key.map((line) => <span class="block">{line}</span>)}
+    </p>
+  </section>
+
+  <section class={block}>
+    <p class="mx-auto max-w-2xl text-center text-lg">{symptoms.lead}</p>
+    <ol class="mt-8 grid gap-3 md:grid-cols-5">
+      {
+        symptoms.items.map((item, i) => (
+          <li class={`${card} flex gap-4 p-4 md:flex-col`}>
+            <span class={`${iconBadge} font-bold`} aria-hidden="true">
+              {i + 1}
+            </span>
+            <span>{item}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <svg
+      viewBox="0 0 1000 90"
+      preserveAspectRatio="none"
+      class="hidden h-20 w-full text-primary dark:text-blue-300 md:block"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      {
+        [100, 300, 500, 700, 900].map((x) => (
+          <path d={`M${x} 0C${x} 55 500 35 500 90`} vector-effect="non-scaling-stroke" />
+        ))
+      }
+    </svg>
+    <div class="flex justify-center py-4 text-primary dark:text-blue-300 md:hidden" aria-hidden="true">
+      <Icon name="tabler:arrow-down" class="h-8 w-8" />
+    </div>
+
+    <div class="rounded-3xl border-2 border-primary bg-blue-50 p-6 text-center dark:bg-slate-900 md:p-10">
+      <p class="text-lg">{root.lead.map((line) => <span class="block">{line}</span>)}</p>
+      <p class="mx-auto mt-5 max-w-3xl text-balance text-xl font-bold text-heading md:text-2xl">{root.statement}</p>
+    </div>
+    <p class="mx-auto mt-8 max-w-2xl text-center text-lg">{root.closing}</p>
+  </section>
+</div>
