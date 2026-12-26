@@ -1,0 +1,80 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  start: { lead: string; question: string };
+  path: { lead: string; stages: string[] };
+  pitfall: { lead: string; verdict: string; why: string };
+  chain: { lead: string; rule: string; reason: string; closing: string };
+}
+
+const { start, path, pitfall, chain } = Astro.props;
+
+const stageIcons = ['tabler:file-text', 'tabler:folders', 'tabler:checklist', 'tabler:link', 'tabler:bulb'];
+const links = ['Process', 'Workflow', 'Event', 'Evidence', 'Knowledge', 'Decision', 'Action'];
+const card = 'rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+const block = 'mt-16 md:mt-24';
+---
+
+<div class="mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+  <section>
+    <p class="mx-auto max-w-2xl text-center text-lg">{start.lead}</p>
+    <p
+      class="mx-auto mt-8 max-w-3xl text-balance rounded-3xl border-2 border-primary bg-blue-50 p-6 text-center text-xl font-bold text-heading dark:bg-slate-900 md:p-10 md:text-2xl"
+    >
+      {start.question}
+    </p>
+  </section>
+
+  <section class={block}>
+    <p class="mx-auto max-w-2xl text-center text-lg">{path.lead}</p>
+    <ol class="mx-auto mt-8 max-w-3xl">
+      {
+        path.stages.map((stage, i) => (
+          <li class="relative flex gap-4 pb-6 last:pb-0 md:gap-6">
+            {i < path.stages.length - 1 && (
+              <span class="absolute bottom-0 left-6 top-12 w-0.5 bg-primary/30" aria-hidden="true" />
+            )}
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+              <Icon name={stageIcons[i]} class="h-6 w-6" />
+            </span>
+            <p class={`${card} flex-1 p-5`}>{stage}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class={`${block} ${card} mx-auto max-w-3xl p-6 text-center md:p-10`}>
+    <Icon name="tabler:alert-triangle" class="mx-auto h-10 w-10 text-amber-600 dark:text-amber-400" />
+    <p class="mt-4 text-lg">{pitfall.lead}</p>
+    <p class="mt-4 text-2xl font-bold text-heading md:text-3xl">{pitfall.verdict}</p>
+    <p class="mt-4 text-lg">{pitfall.why}</p>
+  </section>
+
+  <section class={block}>
+    <p class="mx-auto max-w-2xl text-center text-lg">{chain.lead}</p>
+    <ol class="mt-8 flex flex-col items-center gap-1 lg:flex-row lg:justify-center">
+      {
+        links.map((link, i) => (
+          <li class="flex flex-col items-center gap-1 lg:flex-row">
+            {i > 0 && (
+              <Icon name="tabler:arrow-down" class="h-5 w-5 shrink-0 text-primary dark:text-blue-300 lg:-rotate-90" />
+            )}
+            <span class="rounded-full border-2 border-primary px-3 py-2 text-sm font-bold text-heading">{link}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <p
+      class="mx-auto mt-8 max-w-3xl rounded-2xl bg-blue-50 p-6 text-center text-xl font-bold text-heading dark:bg-slate-800"
+    >
+      {chain.rule}
+    </p>
+    <p class="mx-auto mt-8 max-w-2xl text-center text-lg">{chain.reason}</p>
+    <div class="mx-auto mt-8 flex max-w-3xl items-start gap-4 rounded-2xl border-2 border-dashed border-primary/50 p-6">
+      <Icon name="tabler:map-pin" class="h-8 w-8 shrink-0 text-primary dark:text-blue-300" />
+      <p class="text-lg font-semibold text-heading">{chain.closing}</p>
+    </div>
+  </section>
+</div>

@@ -1,33 +1,57 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
-import Content from '~/components/widgets/Content.astro';
+import ProblemDiagram from '~/components/widgets/ProblemDiagram.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
+const content = {
+  overload: {
+    lead: "Most manufacturing SMEs aren't short on information. If anything, they're drowning in it:",
+    sources: [
+      'SOPs.',
+      'Spreadsheets.',
+      'WhatsApp threads.',
+      'Inspection photos.',
+      'Emails with the "final_final_v3" version attached.',
+    ],
+    gap: "What they're short on is the ability to turn that information into consistent action.",
+  },
+  ai: {
+    title: 'That gap is getting wider, not narrower, because of AI.',
+    scale: 'A 50-person company can now generate documents at a pace that used to require 500 people.',
+    but: "But generating more documents faster doesn't mean the business can",
+    nots: ['Process more decisions.', 'Catch more errors.', 'Or run more consistently.'],
+    key: ['Documents were never the bottleneck -- coordination was.'],
+  },
+  symptoms: {
+    lead: 'This shows up as a familiar list of frustrations, rarely named as one problem:',
+    items: [
+      "SOPs that exist but aren't followed the same way twice.",
+      'A key employee leaving and taking undocumented judgment with them.',
+      'Audit preparation eating weeks.',
+      "Five different systems that don't talk to each other.",
+      "An AI tool that answers fluently but doesn't actually know how your business runs.",
+    ],
+  },
+  root: {
+    lead: ["These aren't five separate problems.", "They're symptoms of the same one:"],
+    statement:
+      "Operational knowledge that exists, but isn't structured well enough to be used consistently -- by people or by AI.",
+    closing: 'That\'s the specific problem OKELAS is built around, not "digital transformation" in the abstract.',
+  },
+};
+
 const metadata = {
-  title: "The Problem OKELAS Was Built to Solve",
-  description: "Most manufacturing SMEs aren't short on information -- they're short on the ability to turn that information into consistent action. That gap is getting wider because of AI.",
+  title: 'The Problem OKELAS Was Built to Solve',
+  description:
+    "Most manufacturing SMEs aren't short on information -- they're short on the ability to turn that information into consistent action. That gap is getting wider because of AI.",
 };
 ---
 
 <Layout metadata={metadata} translationId="why-the-problem">
-  <HeroText
-    tagline="Why OKELAS"
-    title="The Problem OKELAS Was Built to Solve"
-  />
+  <HeroText tagline="Why OKELAS" title="The Problem OKELAS Was Built to Solve" />
 
-  <Content
-    
-    content={`
-      <p>Most manufacturing SMEs aren't short on information. If anything, they're drowning in it -- SOPs, spreadsheets, WhatsApp threads, inspection photos, emails with the "final_final_v3" version attached. What they're short on is the ability to turn that information into consistent action.</p>
-
-      <p>That gap is getting wider, not narrower, because of AI. A 50-person company can now generate documents at a pace that used to require 500 people. But generating more documents faster doesn't mean the business can process more decisions, catch more errors, or run more consistently. Documents were never the bottleneck -- coordination was.</p>
-
-      <p>This shows up as a familiar list of frustrations, rarely named as one problem: SOPs that exist but aren't followed the same way twice; a key employee leaving and taking undocumented judgment with them; audit preparation eating weeks; five different systems that don't talk to each other; an AI tool that answers fluently but doesn't actually know how your business runs.</p>
-
-      <p>These aren't five separate problems. They're symptoms of the same one: <strong>operational knowledge that exists, but isn't structured well enough to be used consistently -- by people or by AI.</strong> That's the specific problem OKELAS is built around, not "digital transformation" in the abstract.</p>
-    `}
-  />
+  <ProblemDiagram {...content} />
 
   <CallToAction
     actions={[
@@ -40,8 +64,6 @@ const metadata = {
     ]}
   >
     <Fragment slot="title">Next</Fragment>
-    <Fragment slot="subtitle">
-      How OKELAS traces this back to its roots.
-    </Fragment>
+    <Fragment slot="subtitle"> How OKELAS traces this back to its roots. </Fragment>
   </CallToAction>
 </Layout>
