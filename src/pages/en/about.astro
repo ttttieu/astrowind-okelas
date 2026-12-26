@@ -1,8 +1,189 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
-import Content from '~/components/widgets/Content.astro';
+import OkelasMap from '~/components/widgets/OkelasMap.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const content = {
+  definition: {
+    name: 'Organization Knowledge Operating System',
+    forWho: 'For small and mid-sized manufacturers',
+    fromLabel: 'From operating on',
+    from: ['Scattered documents', 'Individual memory', 'Personal experience'],
+    toLabel: 'To operating on',
+    to: ['Process', 'Workflow', 'Evidence', 'Organizational knowledge'],
+  },
+  layers: {
+    title: "The Layer That's Missing",
+    appsLabel: 'Applications in use',
+    apps: ['ERP', 'Accounting', 'Quality systems', 'Spreadsheets, documents', 'Email, chat', 'AI tools'],
+    coreLabel: 'OKELAS: the connecting layer',
+    links: ['People', 'Process', 'Documents', 'Events', 'Evidence'],
+    coreResult: 'One shared understanding of how the business actually operates',
+    orgLabel: 'The company',
+    org: ['People', 'Machines', 'Plants'],
+  },
+  chain: {
+    title: 'The Chain OKELAS Connects',
+    whereLabel: 'Lives today in:',
+    steps: [
+      {
+        title: 'Process',
+        note: 'How work should be done',
+        where: 'SOP files, ISO manuals',
+      },
+      {
+        title: 'Workflow',
+        note: 'How work actually moves and who approves',
+        where: 'Email, chat, verbal reminders',
+      },
+      {
+        title: 'Event',
+        note: 'What happened, when and where',
+        where: 'Logs, shift reports, spreadsheets',
+      },
+      {
+        title: 'Evidence',
+        note: 'Records proving the work was done right',
+        where: 'Folders, paper, personal laptops',
+      },
+      {
+        title: 'Knowledge',
+        note: 'What the organization learned and can reuse',
+        where: "Experienced people's heads",
+      },
+      {
+        title: 'Decision → Action',
+        note: 'Who decides, on what basis, what happens next',
+        where: 'Meetings, messages',
+      },
+    ],
+  },
+  identity: {
+    isTitle: 'OKELAS is',
+    is: [
+      'The layer tying people, process, documents, events and evidence together',
+      'Knowledge that can be queried, verified and explained',
+      "AI that works inside the organization's context",
+      'A system that starts with one specific problem, then grows',
+    ],
+    notTitle: 'OKELAS is not',
+    not: [
+      {
+        title: 'An AI chatbot',
+        note: 'AI is one layer, not the center',
+      },
+      {
+        title: 'A document management system',
+        note: 'Storing documents is not managing knowledge',
+      },
+      {
+        title: 'A QMS',
+        note: 'It can connect to or work alongside one',
+      },
+      {
+        title: 'An ERP or an ERP replacement',
+        note: 'It helps you prepare for, understand and use ERP',
+      },
+      {
+        title: 'A heavyweight enterprise system',
+        note: 'Built for small and mid-sized manufacturers',
+      },
+    ],
+    compare: [
+      {
+        title: 'ERP',
+        note: 'Records transactions',
+      },
+      {
+        title: 'Generic AI alone',
+        note: 'Lacks your business context',
+      },
+      {
+        title: 'OKELAS',
+        note: 'Holds process, context, evidence, knowledge',
+      },
+    ],
+  },
+  example: {
+    title: 'Before and After a Shared Layer',
+    note: 'Illustrative example: hypothetical scenario, not a customer case',
+    event: 'A production batch is found to be out of specification',
+    beforeTitle: 'Without a shared operating layer',
+    before: [
+      'Open a spreadsheet',
+      'Call the shift lead, hunt for inspection records',
+      'Ask whoever handled it last time',
+      'The resolution stays in an email',
+    ],
+    afterTitle: 'With the OKELAS approach',
+    after: [
+      'The event is recorded',
+      'Linked to batch, step, SOP version, owner, records',
+      'Next step and approver are clear',
+      'The resolution becomes knowledge for next time',
+    ],
+  },
+  parts: {
+    title: 'What OKELAS Can Include',
+    note: 'No company needs everything on day one',
+    items: [
+      {
+        title: 'OKELAS Core',
+        note: 'Processes, workflows, events, evidence, permissions',
+        tag: 'Foundation',
+      },
+      {
+        title: 'Knowledge Graph',
+        note: 'Links knowledge to people, processes, decisions',
+        tag: 'Connected knowledge',
+      },
+      {
+        title: 'Copilot / Agent',
+        note: 'AI inside workflows, with clear tasks and permissions',
+        tag: 'AI layer',
+      },
+      {
+        title: 'ERPNext + ERP Knowledge Graph',
+        note: 'Transaction backbone and understanding of ERP structure',
+        tag: 'When ready',
+      },
+      {
+        title: 'ERP Sandbox',
+        note: 'Test changes before they reach the live ERP',
+        tag: 'When ready',
+      },
+    ],
+  },
+  cycle: {
+    title: 'A Closed Loop',
+    steps: ['Assess', 'Improve', 'Configure', 'Operate', 'Measure', 'Reassess'],
+    pillarsLabel: 'Assessed across six pillars',
+    pillars: ['Digitalization', 'Workflow', 'Knowledge', 'ERP Readiness', 'AI Readiness', 'Quality / eQMS'],
+  },
+  principles: {
+    title: 'Principles',
+    items: [
+      'Smallest sufficient system',
+      'Cost in proportion to value',
+      'Explain → Evidence → Trace',
+      'No forced move to the cloud',
+    ],
+    pathLabel: 'One step at a time, each with its own economic sense',
+    path: ['Digital documents', 'Workflow', 'Knowledge', 'AI'],
+  },
+  audience: {
+    title: "Who It's For",
+    items: [
+      'CEOs, owners, leadership teams',
+      'Food, processing, seafood, tea',
+      'ISO/GMP industries',
+      'Many SOPs, uneven execution',
+      'Preparing for or running ERP',
+      'Want AI, unsure if ready',
+    ],
+  },
+};
 
 const metadata = {
   title: 'About OKELAS',
@@ -18,15 +199,7 @@ const metadata = {
     subtitle="An Organization Knowledge Operating System for manufacturing SMEs."
   />
 
-  <Content
-    content={`
-      <p>OKELAS helps a company move from operating on documents, individual memory and personal experience toward operating on process, workflow, evidence and organizational knowledge.</p>
-
-      <p>That's a different starting point than most software categories aim for. OKELAS isn't a document management system, a QMS, an ERP, or an AI chatbot -- though it can connect to or work alongside all of them. It's the layer that ties people, process, documents, events and evidence together, so a business has one consistent understanding of how it actually operates -- something ERP alone (which manages transactions) and generic AI alone (which lacks that context) can't provide on their own.</p>
-
-      <p>OKELAS can include a Core knowledge layer, a Copilot/Agent layer that works inside real workflows rather than as a standalone chatbot, and -- for businesses ready for it -- ERPNext with an ERP Knowledge Graph and sandbox environment. Not every company needs every layer on day one. The starting point is always the same: understand how the business actually runs before adding more software on top of it.</p>
-    `}
-  />
+  <OkelasMap {...content} />
 
   <CallToAction
     actions={[

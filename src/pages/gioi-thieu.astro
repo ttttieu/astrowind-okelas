@@ -1,8 +1,189 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
-import Content from '~/components/widgets/Content.astro';
+import OkelasMap from '~/components/widgets/OkelasMap.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const content = {
+  definition: {
+    name: 'Organization Knowledge Operating System',
+    forWho: 'Hệ điều hành tri thức tổ chức cho doanh nghiệp sản xuất vừa và nhỏ',
+    fromLabel: 'Từ vận hành dựa trên',
+    from: ['Tài liệu rời rạc', 'Trí nhớ cá nhân', 'Kinh nghiệm chủ quan'],
+    toLabel: 'Sang vận hành dựa trên',
+    to: ['Quy trình', 'Workflow', 'Bằng chứng', 'Tri thức tổ chức'],
+  },
+  layers: {
+    title: 'Lớp còn thiếu trong doanh nghiệp',
+    appsLabel: 'Ứng dụng đang dùng',
+    apps: ['ERP', 'Kế toán', 'Hệ thống chất lượng', 'Excel, Word', 'Email, nhóm chat', 'Công cụ AI'],
+    coreLabel: 'OKELAS: lớp liên kết',
+    links: ['Con người', 'Quy trình', 'Tài liệu', 'Sự kiện', 'Bằng chứng'],
+    coreResult: 'Một cách hiểu chung về việc doanh nghiệp thực sự vận hành',
+    orgLabel: 'Doanh nghiệp',
+    org: ['Con người', 'Máy móc', 'Nhà xưởng'],
+  },
+  chain: {
+    title: 'Chuỗi OKELAS kết nối',
+    whereLabel: 'Đang nằm ở:',
+    steps: [
+      {
+        title: 'Process',
+        note: 'Việc nên được làm thế nào',
+        where: 'File SOP, sổ tay ISO',
+      },
+      {
+        title: 'Workflow',
+        note: 'Việc thực sự đi qua ai, ai duyệt',
+        where: 'Email, nhóm chat, lời nhắc miệng',
+      },
+      {
+        title: 'Event',
+        note: 'Điều gì xảy ra, khi nào, ở đâu',
+        where: 'Biên bản, nhật ký ca, Excel',
+      },
+      {
+        title: 'Evidence',
+        note: 'Hồ sơ chứng minh làm đúng',
+        where: 'Thư mục, giấy tờ, máy cá nhân',
+      },
+      {
+        title: 'Knowledge',
+        note: 'Điều tổ chức học được, dùng lại được',
+        where: 'Trong đầu người có kinh nghiệm',
+      },
+      {
+        title: 'Decision → Action',
+        note: 'Ai quyết định, dựa trên gì, làm gì tiếp',
+        where: 'Cuộc họp, tin nhắn',
+      },
+    ],
+  },
+  identity: {
+    isTitle: 'OKELAS là',
+    is: [
+      'Lớp liên kết con người, quy trình, tài liệu, sự kiện, bằng chứng',
+      'Tri thức truy vấn, kiểm chứng và giải thích được',
+      'AI làm việc trong bối cảnh của tổ chức',
+      'Hệ thống bắt đầu từ một vấn đề cụ thể, rồi mở rộng',
+    ],
+    notTitle: 'OKELAS không là',
+    not: [
+      {
+        title: 'Chatbot AI',
+        note: 'AI là một lớp, không phải trung tâm',
+      },
+      {
+        title: 'Hệ thống quản lý tài liệu',
+        note: 'Lưu tài liệu chưa phải quản lý tri thức',
+      },
+      {
+        title: 'Phần mềm QMS',
+        note: 'Có thể kết nối, làm việc song song',
+      },
+      {
+        title: 'ERP hay phần mềm thay ERP',
+        note: 'Giúp chuẩn bị, hiểu và khai thác ERP',
+      },
+      {
+        title: 'Hệ thống enterprise cồng kềnh',
+        note: 'Thiết kế cho doanh nghiệp vừa và nhỏ',
+      },
+    ],
+    compare: [
+      {
+        title: 'ERP',
+        note: 'Ghi nhận giao dịch',
+      },
+      {
+        title: 'AI đơn thuần',
+        note: 'Thiếu ngữ cảnh doanh nghiệp',
+      },
+      {
+        title: 'OKELAS',
+        note: 'Giữ quy trình, bối cảnh, bằng chứng, tri thức',
+      },
+    ],
+  },
+  example: {
+    title: 'Trước và sau khi có lớp chung',
+    note: 'Ví dụ minh họa: tình huống giả định, không phải case khách hàng',
+    event: 'Một lô sản phẩm bị phát hiện lệch thông số',
+    beforeTitle: 'Chưa có lớp vận hành chung',
+    before: [
+      'Mở Excel',
+      'Gọi trưởng ca, tìm biên bản kiểm tra',
+      'Hỏi người có kinh nghiệm',
+      'Cách xử lý nằm lại trong email',
+    ],
+    afterTitle: 'Theo cách tiếp cận của OKELAS',
+    after: [
+      'Ghi nhận sự kiện',
+      'Gắn với lô hàng, công đoạn, SOP, người phụ trách, hồ sơ',
+      'Rõ bước tiếp theo và người phê duyệt',
+      'Cách xử lý thành tri thức cho lần sau',
+    ],
+  },
+  parts: {
+    title: 'OKELAS có thể gồm',
+    note: 'Không cần tất cả ngay từ ngày đầu',
+    items: [
+      {
+        title: 'OKELAS Core',
+        note: 'Quy trình, workflow, sự kiện, bằng chứng, phân quyền',
+        tag: 'Nền tảng',
+      },
+      {
+        title: 'Knowledge Graph',
+        note: 'Nối tri thức với con người, quy trình, quyết định',
+        tag: 'Liên kết tri thức',
+      },
+      {
+        title: 'Copilot / Agent',
+        note: 'AI trong workflow, có nhiệm vụ và quyền hạn rõ',
+        tag: 'Lớp AI',
+      },
+      {
+        title: 'ERPNext + ERP Knowledge Graph',
+        note: 'Xương sống giao dịch và hiểu cấu trúc ERP',
+        tag: 'Khi đã sẵn sàng',
+      },
+      {
+        title: 'ERP Sandbox',
+        note: 'Thử thay đổi trước khi áp dụng lên ERP đang chạy',
+        tag: 'Khi đã sẵn sàng',
+      },
+    ],
+  },
+  cycle: {
+    title: 'Bắt đầu và cải tiến theo vòng lặp',
+    steps: ['Đánh giá', 'Cải thiện ngay', 'Cấu hình', 'Vận hành', 'Đo lường', 'Đánh giá lại'],
+    pillarsLabel: 'Đánh giá theo 6 trụ cột',
+    pillars: ['Digitalization', 'Workflow', 'Knowledge', 'ERP Readiness', 'AI Readiness', 'Quality / eQMS'],
+  },
+  principles: {
+    title: 'Nguyên tắc',
+    items: [
+      'Hệ thống nhỏ nhất đủ dùng',
+      'Chi phí tương xứng giá trị',
+      'Giải thích → Bằng chứng → Truy vết',
+      'Không bắt buộc đưa dữ liệu lên cloud',
+    ],
+    pathLabel: 'Đi từng bước, mỗi bước có ý nghĩa kinh tế riêng',
+    path: ['Tài liệu số', 'Workflow', 'Tri thức', 'AI'],
+  },
+  audience: {
+    title: 'Dành cho ai',
+    items: [
+      'CEO, chủ doanh nghiệp, ban điều hành',
+      'Thực phẩm, chế biến, thủy sản, trà',
+      'Ngành yêu cầu ISO/GMP',
+      'Nhiều SOP nhưng thực thi không đều',
+      'Chuẩn bị hoặc đã có ERP',
+      'Muốn dùng AI, chưa chắc đã sẵn sàng',
+    ],
+  },
+};
 
 const metadata = {
   title: 'OKELAS Là Gì — Giới Thiệu',
@@ -18,15 +199,7 @@ const metadata = {
     subtitle="Hệ điều hành tri thức tổ chức cho doanh nghiệp sản xuất vừa và nhỏ."
   />
 
-  <Content
-    content={`
-      <p>OKELAS giúp doanh nghiệp chuyển từ vận hành dựa trên tài liệu, trí nhớ cá nhân và kinh nghiệm chủ quan sang vận hành dựa trên quy trình, workflow, bằng chứng và tri thức tổ chức. Đó là điểm khởi đầu khác biệt so với hầu hết các phần mềm hiện tại.</p>
-
-      <p>OKELAS không phải hệ thống quản lý tài liệu, không phải QMS, không phải ERP, cũng không phải chatbot AI — dù nó có thể kết nối và làm việc song song với tất cả những hệ thống đó. Nó là lớp liên kết con người, quy trình, tài liệu, sự kiện và bằng chứng lại với nhau, để doanh nghiệp có một sự hiểu biết nhất quán về cách mình thực sự vận hành — điều mà ERP đơn thuần (chỉ quản lý giao dịch) và AI đơn thuần (thiếu ngữ cảnh doanh nghiệp) không thể cung cấp.</p>
-
-      <p>OKELAS có thể bao gồm: nền tảng tri thức cốt lõi (Core Knowledge Layer), lớp Copilot/Agent tích hợp trong workflow thực tế thay vì hoạt động như chatbot độc lập, và — với doanh nghiệp đã sẵn sàng — ERPNext với ERP Knowledge Graph và môi trường sandbox. Không phải doanh nghiệp nào cũng cần toàn bộ ngay từ ngày đầu. Điểm khởi đầu luôn là như nhau: hiểu doanh nghiệp thực sự đang vận hành như thế nào, trước khi thêm phần mềm lên trên.</p>
-    `}
-  />
+  <OkelasMap {...content} />
 
   <CallToAction
     actions={[
@@ -40,7 +213,8 @@ const metadata = {
   >
     <Fragment slot="title">Tiếp Theo</Fragment>
     <Fragment slot="subtitle">
-      Tìm hiểu cách OKELAS thường bắt đầu một dự án — và tại sao chúng tôi luôn bắt đầu bằng chẩn đoán, không phải đề xuất.
+      Tìm hiểu cách OKELAS thường bắt đầu một dự án — và tại sao chúng tôi luôn bắt đầu bằng chẩn đoán, không phải đề
+      xuất.
     </Fragment>
   </CallToAction>
 </Layout>
