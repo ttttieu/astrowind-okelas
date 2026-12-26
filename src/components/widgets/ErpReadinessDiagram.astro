@@ -1,0 +1,106 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  evidence: { claim: string; consistent: string };
+  automation: { lead: string; flows: { input: string; output: string }[] };
+  readiness: { lead: string; steps: string[]; gate: string; cost: string };
+  after: { label: string; lead: string; intro: string; outputs: string[]; foundation: string; start: string };
+}
+
+const { evidence, automation, readiness, after } = Astro.props;
+
+// keep the percentage range on one line
+const claim = evidence.claim.replace(/50-{1,2}75%|50–75%/, '<span class="whitespace-nowrap">$&</span>');
+
+const stepIcons = ['tabler:list-check', 'tabler:database', 'tabler:checkup-list'];
+const outputIcons = ['tabler:affiliate', 'tabler:message-chatbot', 'tabler:tool'];
+const tones = [
+  {
+    icon: 'tabler:circle-check',
+    color: 'text-primary dark:text-blue-300',
+    box: 'border-primary bg-blue-50 dark:bg-slate-800',
+  },
+  {
+    icon: 'tabler:alert-triangle',
+    color: 'text-amber-600 dark:text-amber-400',
+    box: 'border-amber-400 bg-amber-50 dark:border-amber-700 dark:bg-slate-800',
+  },
+];
+const card = 'rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+const block = 'mt-16 md:mt-24';
+const accent = 'text-primary dark:text-blue-300';
+---
+
+<div class="mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+  <section>
+    <p class={`${card} mx-auto max-w-3xl p-6 text-center text-lg md:p-8`} set:html={claim} />
+    <Icon name="tabler:arrow-down" class={`mx-auto my-3 h-7 w-7 ${accent}`} />
+    <p
+      class="mx-auto max-w-3xl text-balance rounded-2xl border-2 border-primary bg-blue-50 p-6 text-center text-xl font-semibold text-heading dark:bg-slate-800"
+    >
+      {evidence.consistent}
+    </p>
+  </section>
+
+  <section class={block}>
+    <p class="mx-auto max-w-3xl text-center text-lg">{automation.lead}</p>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {
+        automation.flows.map((flow, i) => (
+          <div class="flex flex-col items-center gap-3 text-center">
+            <div class={`${card} flex w-full flex-1 flex-col items-center justify-center gap-3 p-6`}>
+              <Icon name={tones[i].icon} class={`h-8 w-8 ${tones[i].color}`} />
+              <p class="text-lg">{flow.input}</p>
+            </div>
+            <Icon name="tabler:arrow-down" class={`h-7 w-7 ${tones[i].color}`} />
+            <div class={`flex w-full flex-1 items-center justify-center rounded-2xl border-2 p-6 ${tones[i].box}`}>
+              <p class="text-lg font-semibold text-heading">{flow.output}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class={block}>
+    <p class="mx-auto max-w-3xl text-center text-lg">{readiness.lead}</p>
+    <ol class="mt-8 grid gap-3 md:grid-cols-3">
+      {
+        readiness.steps.map((step, i) => (
+          <li class={`${card} flex items-center gap-4 p-5 md:flex-col md:text-center`}>
+            <Icon name={stepIcons[i]} class={`h-8 w-8 shrink-0 ${accent}`} />
+            <span class="font-medium">{step}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <Icon name="tabler:arrow-down" class={`mx-auto my-3 h-7 w-7 ${accent}`} />
+    <p class="mx-auto max-w-2xl rounded-2xl bg-primary p-5 text-center text-lg font-semibold text-white">
+      {readiness.gate}
+    </p>
+    <p class="mx-auto mt-8 max-w-2xl text-center text-lg font-semibold text-heading">{readiness.cost}</p>
+  </section>
+
+  <section class={`${block} ${card} p-6 md:p-10`}>
+    <div class="mx-auto max-w-2xl text-center text-lg">
+      <p class="font-bold text-heading">{after.label}</p>
+      <p class="mt-2">{after.lead}</p>
+      <p class="mt-6">{after.intro}</p>
+    </div>
+    <ul class="mt-8 grid gap-3 md:grid-cols-3">
+      {
+        after.outputs.map((output, i) => (
+          <li class="flex items-center gap-4 rounded-2xl border-2 border-primary p-5 md:flex-col md:text-center">
+            <Icon name={outputIcons[i]} class={`h-8 w-8 shrink-0 ${accent}`} />
+            <span class="font-semibold text-heading">{output}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-3 rounded-2xl bg-blue-50 p-5 text-center text-lg font-semibold text-heading dark:bg-slate-800">
+      {after.foundation}
+    </p>
+    <p class="mx-auto mt-8 max-w-2xl text-center text-lg">{after.start}</p>
+  </section>
+</div>
