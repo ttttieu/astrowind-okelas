@@ -1897,6 +1897,19 @@
         "category": "trending",
         "url": "/en/insights/trending/sops-erp-qa-qc-in-place-still-not-knowing-whats-wrong"
       }
+    },
+    {
+      "translationId": "notation-knowledge-representation-ai",
+      "vi": {
+        "slug": "tu-ky-am-den-ai-cach-lam-quen-thuoc-khong-con-la-gioi-han",
+        "category": "trending",
+        "url": "/insights/trending/tu-ky-am-den-ai-cach-lam-quen-thuoc-khong-con-la-gioi-han"
+      },
+      "en": {
+        "slug": "from-music-notation-to-ai-how-organizations-represent-knowledge",
+        "category": "trending",
+        "url": "/en/insights/trending/from-music-notation-to-ai-how-organizations-represent-knowledge"
+      }
     }
   ]
 }
