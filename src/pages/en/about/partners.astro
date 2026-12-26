@@ -47,6 +47,58 @@ const content = {
         text: 'Build the terminology and knowledge model of your manufacturing operations with OKELAS, working toward AI that understands manufacturing in Vietnam. The first round takes only a few factories. Using Free does not require joining.',
       },
     ],
+    initiative: {
+      id: 'initiative',
+      name: 'Vietnam Manufacturing Knowledge & AI Initiative',
+      intro: [
+        'For knowledge partners: build a manufacturing ontology together and test an AI model that understands the work.',
+        'Make your business understandable before making it intelligent.',
+      ],
+      compareTitle: 'What does an ontology add to ordinary AI?',
+      columns: ['A factory question', 'LLM and documents only', 'With an ontology in OKELAS'],
+      compare: [
+        ['One machine has several codes and names', 'Easily treated as several objects', 'One object, many names'],
+        [
+          'Which materials went into this batch?',
+          'Finds related passages',
+          'Follows material → batch → product relations',
+        ],
+        ['Who approved it, and on what basis?', 'Guesses from the text', 'An event with its approver and evidence'],
+        ['Can AI-extracted information be trusted?', 'No distinction', 'AI-generated facts wait for confirmation'],
+      ],
+      compareNote:
+        'An ontology makes objects, relations and review status explicit. It does not make AI perfectly accurate.',
+      stepsTitle: 'How we work with a knowledge partner',
+      steps: [
+        ['Pick the problem', 'One process and the questions the factory needs answered.'],
+        ['Classify documents', 'The factory provides permitted documents, scope by scope.'],
+        ['Draft the ontology', 'Terms and relations, reviewed by factory experts.'],
+        ['Extract and review', 'AI proposes; experts correct and confirm.'],
+        ['Evaluate', 'Answer the chosen questions and mark right, wrong or missing.'],
+      ],
+      modelTitle: 'Model experiment: QLoRA on Qwen',
+      model: [
+        'The first candidate is Qwen 3.5 9B. The base model is chosen by comparing candidates, including the Qwen 4 generation, on one test set.',
+        'Two tasks: extracting entities and relations from documents, and proposing ontology mappings and extensions.',
+        'The tuned model is used only if it clearly beats the base model. If not, the ontology and reviewed data remain.',
+      ],
+      needTitle: 'What a participating factory provides',
+      need: ['One person who owns the business process', 'Documents cleared for use', 'Expert time for review'],
+      dataTitle: 'How data may be used',
+      data: [
+        ['De-identified industry knowledge', "Used for the shared ontology and model, with the factory's consent."],
+        [
+          'Company-private data',
+          'Recipes, technology, customers, prices, real records: for that factory only, not used for training by default.',
+        ],
+        ['Evaluation data', 'Used only to measure quality, never for training.'],
+      ],
+      disclosure: [
+        'Free has no AI features. Using the model inside OKELAS requires a paid edition.',
+        'The factory pays for the hardware that runs the model.',
+      ],
+      link: 'See the initiative',
+    },
     table: {
       title: 'Commitments on both sides',
       note: 'For the unlimited-user option',

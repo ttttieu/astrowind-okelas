@@ -47,6 +47,53 @@ const content = {
         text: 'Cùng OKELAS xây dựng bộ thuật ngữ và mô hình tri thức của nghiệp vụ sản xuất, hướng tới AI hiểu sản xuất Việt Nam. Đợt đầu chỉ nhận một số ít nhà máy. Tham gia Free không bắt buộc tham gia phần này.',
       },
     ],
+    initiative: {
+      id: 'sang-kien',
+      name: 'Vietnam Manufacturing Knowledge & AI Initiative',
+      intro: [
+        'Dành cho đối tác tri thức: cùng xây dựng ontology sản xuất và thử nghiệm mô hình AI hiểu nghiệp vụ.',
+        'Hiểu được doanh nghiệp trước, rồi mới làm AI thông minh.',
+      ],
+      compareTitle: 'Ontology khác gì so với AI thông thường?',
+      columns: ['Câu hỏi của nhà máy', 'Chỉ dùng LLM và tài liệu', 'Có ontology trong OKELAS'],
+      compare: [
+        ['Một thiết bị có nhiều mã và tên gọi', 'Dễ coi là nhiều đối tượng', 'Một đối tượng, nhiều tên'],
+        ['Lô này dùng nguyên liệu nào?', 'Tìm các đoạn văn liên quan', 'Lần theo quan hệ nguyên liệu → lô → sản phẩm'],
+        ['Ai duyệt, dựa trên gì?', 'Suy đoán từ văn bản', 'Sự kiện kèm người duyệt và bằng chứng'],
+        ['Thông tin AI trích ra có đáng tin?', 'Không phân biệt', 'Thông tin do AI tạo ở trạng thái chờ xác nhận'],
+      ],
+      compareNote: 'Ontology làm rõ đối tượng, quan hệ và trạng thái duyệt. Nó không làm AI chính xác tuyệt đối.',
+      stepsTitle: 'Cách làm việc với một đối tác tri thức',
+      steps: [
+        ['Chọn bài toán', 'Một quy trình và những câu hỏi nhà máy cần trả lời.'],
+        ['Phân loại tài liệu', 'Nhà máy cấp tài liệu được phép dùng, theo từng phạm vi.'],
+        ['Dựng ontology sơ bộ', 'Thuật ngữ và quan hệ, do chuyên gia nhà máy duyệt.'],
+        ['Trích xuất và duyệt', 'AI đề xuất, chuyên gia sửa và xác nhận.'],
+        ['Đánh giá', 'Trả lời các câu hỏi đã chọn, chấm đúng, sai, thiếu.'],
+      ],
+      modelTitle: 'Thử nghiệm mô hình: QLoRA trên Qwen',
+      model: [
+        'Ứng viên đầu tiên là Qwen 3.5 9B. Mô hình nền được chọn sau khi so sánh trên cùng một bộ kiểm tra, kể cả thế hệ Qwen 4.',
+        'Hai tác vụ: trích xuất thực thể, quan hệ theo ontology; và đề xuất ánh xạ, mở rộng ontology.',
+        'Chỉ dùng bản tinh chỉnh khi tốt hơn rõ rệt so với mô hình gốc. Nếu không, ontology và dữ liệu đã duyệt vẫn được giữ.',
+      ],
+      needTitle: 'Nhà máy tham gia cần có',
+      need: ['Một người phụ trách nghiệp vụ', 'Tài liệu được phép dùng', 'Thời gian của chuyên gia để duyệt'],
+      dataTitle: 'Phạm vi dùng dữ liệu',
+      data: [
+        ['Tri thức ngành đã khử định danh', 'Dùng cho ontology và mô hình chung, khi nhà máy đồng ý.'],
+        [
+          'Dữ liệu riêng của doanh nghiệp',
+          'Công thức, công nghệ, khách hàng, giá, hồ sơ thật: chỉ cho chính nhà máy đó, mặc định không huấn luyện.',
+        ],
+        ['Dữ liệu đánh giá', 'Chỉ để đo chất lượng, không đưa vào huấn luyện.'],
+      ],
+      disclosure: [
+        'Bản Free không có tính năng AI. Dùng mô hình trong OKELAS cần bản trả phí.',
+        'Phần cứng chạy mô hình do nhà máy chi trả.',
+      ],
+      link: 'Xem chi tiết sáng kiến',
+    },
     table: {
       title: 'Cam kết hai phía',
       note: 'Áp dụng cho gói không giới hạn người dùng',
