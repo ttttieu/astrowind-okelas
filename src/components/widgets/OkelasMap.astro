@@ -7,7 +7,7 @@ interface Item {
 }
 
 interface Props {
-  definition: { name: string; forWho: string; fromLabel: string; from: string[]; toLabel: string; to: string[] };
+  definition: { name: string; fromLabel: string; from: string[]; toLabel: string; to: string[] };
   layers: {
     title: string;
     appsLabel: string;
@@ -20,22 +20,32 @@ interface Props {
   };
   chain: { title: string; whereLabel: string; steps: (Item & { where: string })[] };
   identity: { isTitle: string; is: string[]; notTitle: string; not: Item[]; compare: Item[] };
+  editions: {
+    title: string;
+    free: { name: string; tag: string; items: string[] };
+    core: { name: string; tag: string; items: string[]; benefit: string };
+    integrateTitle: string;
+    systems: string[];
+  };
   example: {
     title: string;
     note: string;
     event: string;
     beforeTitle: string;
     before: string[];
+    beforeResult: string;
     afterTitle: string;
     after: string[];
+    afterResult: string;
+    traceTitle: string;
+    trace: string[];
   };
-  parts: { title: string; note: string; items: (Item & { tag: string })[] };
   cycle: { title: string; steps: string[]; pillarsLabel: string; pillars: string[] };
   principles: { title: string; items: string[]; pathLabel: string; path: string[] };
-  audience: { title: string; items: string[] };
+  audience: { title: string; industriesLabel: string; industries: string[]; signsLabel: string; items: string[] };
 }
 
-const { definition, layers, chain, identity, example, parts, cycle, principles, audience } = Astro.props;
+const { definition, layers, chain, identity, editions, example, cycle, principles, audience } = Astro.props;
 
 const linkIcons = ['tabler:users', 'tabler:route', 'tabler:file-text', 'tabler:calendar-event', 'tabler:certificate'];
 const chainIcons = [
@@ -45,13 +55,6 @@ const chainIcons = [
   'tabler:certificate',
   'tabler:bulb',
   'tabler:player-play',
-];
-const partIcons = [
-  'tabler:layout-grid',
-  'tabler:affiliate',
-  'tabler:message-chatbot',
-  'tabler:building-factory-2',
-  'tabler:flask',
 ];
 
 const card = 'rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900';
@@ -68,7 +71,6 @@ const label = 'text-sm font-bold uppercase tracking-wider';
   <section>
     <div class="rounded-2xl bg-primary p-6 text-center text-white md:p-8">
       <p class="font-heading text-2xl font-bold md:text-3xl">{definition.name}</p>
-      <p class="mt-2 text-lg">{definition.forWho}</p>
     </div>
     <div class="mt-4 grid items-stretch gap-3 md:grid-cols-[1fr_auto_1.3fr]">
       <div class={`${card} p-5`}>
@@ -198,18 +200,60 @@ const label = 'text-sm font-bold uppercase tracking-wider';
   </section>
 
   <section class={block}>
+    <h2 class={h2}>{editions.title}</h2>
+    <div class="mt-8 grid items-stretch gap-3 md:grid-cols-[1fr_auto_2fr]">
+      <div class={`${card} flex flex-col items-center justify-center p-6 text-center`}>
+        <p class="font-heading text-xl font-bold text-heading">{editions.free.name}</p>
+        <p class={`${label} mt-1 text-muted`}>{editions.free.tag}</p>
+        <ul class="mt-4 w-full space-y-2">
+          {
+            editions.free.items.map((item) => (
+              <li class="rounded-lg bg-gray-100 px-3 py-3 font-semibold dark:bg-slate-800">{item}</li>
+            ))
+          }
+        </ul>
+      </div>
+      <Icon
+        name="tabler:arrow-right"
+        class={`h-8 w-8 rotate-90 self-center justify-self-center md:rotate-0 ${accent}`}
+      />
+      <div class={`${strong} p-6 text-center`}>
+        <p class="font-heading text-xl font-bold text-heading">{editions.core.name}</p>
+        <p class={`${label} mt-1 ${accent}`}>{editions.core.tag}</p>
+        <ul class="mt-4 grid grid-cols-2 gap-2">
+          {
+            editions.core.items.map((item) => (
+              <li class="flex items-center justify-center rounded-lg bg-white px-3 py-3 font-semibold text-heading dark:bg-slate-900">
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4 rounded-xl bg-primary p-3 font-semibold text-white">{editions.core.benefit}</p>
+      </div>
+    </div>
+    <Icon name="tabler:arrows-vertical" class={`mx-auto my-2 h-7 w-7 ${accent}`} />
+    <div class="rounded-2xl border-2 border-dashed border-primary/50 p-5 text-center">
+      <p class="font-semibold text-heading">{editions.integrateTitle}</p>
+      <ul class="mt-3 flex flex-wrap justify-center gap-2">
+        {editions.systems.map((system) => <li class={chip}>{system}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class={block}>
     <h2 class={h2}>{example.title}</h2>
     <p class="mt-2 text-center text-sm text-muted">{example.note}</p>
     <p class={`${card} mx-auto mt-6 w-fit px-5 py-3 text-center font-semibold text-heading`}>{example.event}</p>
     <div class="mt-4 grid gap-4 md:grid-cols-2">
       {
         [
-          { title: example.beforeTitle, items: example.before, box: card, color: amber },
-          { title: example.afterTitle, items: example.after, box: strong, color: accent },
+          { title: example.beforeTitle, items: example.before, result: example.beforeResult, box: card, color: amber },
+          { title: example.afterTitle, items: example.after, result: example.afterResult, box: strong, color: accent },
         ].map((side) => (
-          <div class={`${side.box} p-5`}>
+          <div class={`${side.box} flex flex-col p-5`}>
             <p class={`${label} ${side.color}`}>{side.title}</p>
-            <ol class="mt-4 space-y-2">
+            <ol class="mt-4 flex-1 space-y-2">
               {side.items.map((item, i) => (
                 <li class="flex gap-3">
                   <span class={`font-bold ${side.color}`}>{i + 1}</span>
@@ -217,31 +261,32 @@ const label = 'text-sm font-bold uppercase tracking-wider';
                 </li>
               ))}
             </ol>
+            <p class={`mt-5 rounded-xl border border-dashed border-current p-3 text-center font-bold ${side.color}`}>
+              {side.result}
+            </p>
           </div>
         ))
       }
     </div>
-  </section>
-
-  <section class={block}>
-    <h2 class={h2}>{parts.title}</h2>
-    <p class="mt-2 text-center text-muted">{parts.note}</p>
-    <ul class="mt-8 flex flex-wrap justify-center gap-4">
-      {
-        parts.items.map((part, i) => (
-          <li
-            class={`${card} flex w-full flex-col items-center gap-2 p-5 text-center sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)]`}
-          >
-            <Icon name={partIcons[i]} class={`h-8 w-8 ${accent}`} />
-            <p class="font-bold text-heading">{part.title}</p>
-            <p class="flex-1">{part.note}</p>
-            <p class="rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-primary dark:bg-slate-800 dark:text-blue-300">
-              {part.tag}
-            </p>
-          </li>
-        ))
-      }
-    </ul>
+    <div class={`${card} mt-4 p-5 text-center`}>
+      <p class="font-semibold text-heading">{example.traceTitle}</p>
+      <ol class="mt-4 flex flex-col items-center justify-center gap-2 md:flex-row md:flex-wrap">
+        {
+          example.trace.map((node, i) => (
+            <li class="flex flex-col items-center gap-2 md:flex-row">
+              <span
+                class={`rounded-xl px-4 py-2 font-semibold ${i === example.trace.length - 1 ? 'bg-primary text-white' : 'bg-blue-50 text-heading dark:bg-slate-800'}`}
+              >
+                {node}
+              </span>
+              {i < example.trace.length - 1 && (
+                <Icon name="tabler:arrow-right" class={`h-5 w-5 rotate-90 md:rotate-0 ${accent}`} />
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
   </section>
 
   <section class={block}>
@@ -294,7 +339,12 @@ const label = 'text-sm font-bold uppercase tracking-wider';
 
   <section class={`${block} ${card} p-6 md:p-8`}>
     <h2 class={h2}>{audience.title}</h2>
-    <ul class="mt-6 flex flex-wrap justify-center gap-3">
+    <p class={`${label} mt-6 text-center ${accent}`}>{audience.industriesLabel}</p>
+    <ul class="mt-3 flex flex-wrap justify-center gap-2">
+      {audience.industries.map((item) => <li class={`${chip} text-base`}>{item}</li>)}
+    </ul>
+    <p class={`${label} mt-6 text-center ${accent}`}>{audience.signsLabel}</p>
+    <ul class="mt-3 flex flex-wrap justify-center gap-2">
       {audience.items.map((item) => <li class={`${chip} text-base`}>{item}</li>)}
     </ul>
   </section>

@@ -7,7 +7,6 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 const content = {
   definition: {
     name: 'Organization Knowledge Operating System',
-    forWho: 'For small and mid-sized manufacturers',
     fromLabel: 'From operating on',
     from: ['Scattered documents', 'Individual memory', 'Personal experience'],
     toLabel: 'To operating on',
@@ -74,12 +73,12 @@ const content = {
         note: 'AI is one layer, not the center',
       },
       {
-        title: 'A document management system',
+        title: 'Just a document management system',
         note: 'Storing documents is not managing knowledge',
       },
       {
-        title: 'A QMS',
-        note: 'It can connect to or work alongside one',
+        title: 'Just a QMS',
+        note: 'QMS comes with workflow, knowledge and Copilot',
       },
       {
         title: 'An ERP or an ERP replacement',
@@ -105,6 +104,18 @@ const content = {
       },
     ],
   },
+  editions: {
+    title: 'Start Free, Grow with Core',
+    free: { name: 'OKELAS Free Edition', tag: 'First step to digitization', items: ['DMS + ONLYOFFICE'] },
+    core: {
+      name: 'OKELAS Core',
+      tag: 'Built in',
+      items: ['DMS + ONLYOFFICE', 'QMS', 'Workflow', 'Copilot'],
+      benefit: 'Lean operations: no repeating one task across many systems',
+    },
+    integrateTitle: 'Already running other systems? Ready to integrate',
+    systems: ['ERP', 'CRM', 'MES', 'CMMS', 'QMS', 'DMS', '…'],
+  },
   example: {
     title: 'Before and After a Shared Layer',
     note: 'Illustrative example: hypothetical scenario, not a customer case',
@@ -114,46 +125,21 @@ const content = {
       'Open a spreadsheet',
       'Call the shift lead, hunt for inspection records',
       'Ask whoever handled it last time',
+      'Dig for the root cause by hand in many places',
       'The resolution stays in an email',
     ],
+    beforeResult: 'Root cause: slow, depends on who remembers',
     afterTitle: 'With the OKELAS approach',
     after: [
       'The event is recorded',
       'Linked to batch, step, SOP version, owner, records',
-      'Next step and approver are clear',
+      'Trace the links to find the root cause',
+      'Next action and approver are clear',
       'The resolution becomes knowledge for next time',
     ],
-  },
-  parts: {
-    title: 'What OKELAS Can Include',
-    note: 'No company needs everything on day one',
-    items: [
-      {
-        title: 'OKELAS Core',
-        note: 'Processes, workflows, events, evidence, permissions',
-        tag: 'Foundation',
-      },
-      {
-        title: 'Knowledge Graph',
-        note: 'Links knowledge to people, processes, decisions',
-        tag: 'Connected knowledge',
-      },
-      {
-        title: 'Copilot / Agent',
-        note: 'AI inside workflows, with clear tasks and permissions',
-        tag: 'AI layer',
-      },
-      {
-        title: 'ERPNext + ERP Knowledge Graph',
-        note: 'Transaction backbone and understanding of ERP structure',
-        tag: 'When ready',
-      },
-      {
-        title: 'ERP Sandbox',
-        note: 'Test changes before they reach the live ERP',
-        tag: 'When ready',
-      },
-    ],
+    afterResult: 'Root cause: found many times faster',
+    traceTitle: 'The trace path across linked data',
+    trace: ['Out-of-spec batch', 'Process step', 'Current SOP', 'Owner', 'Related records', 'Root cause'],
   },
   cycle: {
     title: 'A Closed Loop',
@@ -174,14 +160,24 @@ const content = {
   },
   audience: {
     title: "Who It's For",
-    items: [
-      'CEOs, owners, leadership teams',
-      'Food, processing, seafood, tea',
-      'ISO/GMP industries',
-      'Many SOPs, uneven execution',
-      'Preparing for or running ERP',
-      'Want AI, unsure if ready',
+    industriesLabel: 'Manufacturing sectors',
+    industries: [
+      'Machinery and metalworking',
+      'Consumer goods',
+      'Electronics',
+      'Food processing',
+      'Seafood',
+      'Tea',
+      'Pharmaceuticals',
+      'Cosmetics',
+      'Medical devices',
+      'Chemicals',
+      'Packaging',
+      'Parts and components',
+      'Other ISO/GMP sectors',
     ],
+    signsLabel: 'A fit when',
+    items: ['Many SOPs, uneven execution', 'Preparing for or running ERP', 'Want AI, unsure if ready'],
   },
 };
 
