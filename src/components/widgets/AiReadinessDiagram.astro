@@ -1,0 +1,97 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  trust: { lead: string; example: string; output: string; decisions: string };
+  gap: { headline: string; risk: string; lead: string; pillars: string[]; result: string };
+  question: { tool: string; readiness: string; why: string };
+  after: { label: string; lead: string; items: string[]; foundation: string; start: string };
+}
+
+const { trust, gap, question, after } = Astro.props;
+
+// keep a double hyphen from breaking across lines
+const headline = gap.headline.replace('--', '<span class="whitespace-nowrap">--</span>');
+
+const pillarIcons = ['tabler:route', 'tabler:sitemap', 'tabler:shield-check'];
+const afterIcons = ['tabler:shield-check', 'tabler:certificate', 'tabler:message-question'];
+const card = 'rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+const strong = 'rounded-2xl border-2 border-primary bg-blue-50 dark:bg-slate-800';
+const warn = 'rounded-2xl border border-amber-400 bg-amber-50 dark:border-amber-700 dark:bg-slate-800';
+const block = 'mt-16 md:mt-24';
+const accent = 'text-primary dark:text-blue-300';
+const link = '[&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 dark:[&_a]:text-blue-300';
+---
+
+<div class="mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+  <section>
+    <p class="mx-auto max-w-2xl text-center text-lg">{trust.lead}</p>
+    <p class={`${card} mx-auto mt-8 max-w-3xl p-6 text-center text-lg`}>{trust.example}</p>
+    <div class="mt-4 grid gap-4 md:grid-cols-5">
+      <div class={`${card} flex flex-col items-center justify-center gap-3 p-6 text-center md:col-span-2`}>
+        <Icon name="tabler:trending-up" class={`h-9 w-9 ${accent}`} />
+        <p class="text-lg">{trust.output}</p>
+      </div>
+      <div class={`${strong} flex flex-col items-center justify-center gap-3 p-6 text-center md:col-span-3`}>
+        <Icon name="tabler:equal-not" class={`h-9 w-9 ${accent}`} />
+        <p class="text-lg font-semibold text-heading">{trust.decisions}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class={block}>
+    <p class="mx-auto max-w-3xl text-balance text-center text-2xl font-bold text-heading" set:html={headline} />
+    <div class={`${warn} mx-auto mt-8 flex max-w-3xl flex-col items-center gap-3 p-6 text-center`}>
+      <Icon name="tabler:alert-triangle" class="h-8 w-8 text-amber-600 dark:text-amber-400" />
+      <p class="text-lg">{gap.risk}</p>
+    </div>
+    <p class="mt-10 text-center text-lg font-semibold text-heading">{gap.lead}</p>
+    <ul class="mt-6 grid gap-3 md:grid-cols-3">
+      {
+        gap.pillars.map((pillar, i) => (
+          <li class={`${card} flex items-center gap-4 p-5 md:flex-col md:text-center`}>
+            <Icon name={pillarIcons[i]} class={`h-8 w-8 shrink-0 ${accent}`} />
+            <span class="font-medium">{pillar}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <Icon name="tabler:arrow-down" class={`mx-auto my-3 h-7 w-7 ${accent}`} />
+    <p class={`${strong} mx-auto max-w-3xl p-6 text-center text-lg font-semibold text-heading`}>{gap.result}</p>
+  </section>
+
+  <section class={block}>
+    <div class="grid gap-4 md:grid-cols-2">
+      <div class={`${warn} flex flex-col items-center gap-3 p-6 text-center`}>
+        <Icon name="tabler:shopping-cart" class="h-9 w-9 text-amber-600 dark:text-amber-400" />
+        <p class="text-lg">{question.tool}</p>
+      </div>
+      <div class={`${strong} flex flex-col items-center gap-3 p-6 text-center`}>
+        <Icon name="tabler:sitemap" class={`h-9 w-9 ${accent}`} />
+        <p class="text-lg text-heading">{question.readiness}</p>
+      </div>
+    </div>
+    <p class="mx-auto mt-8 max-w-3xl text-center text-lg font-semibold text-heading">{question.why}</p>
+  </section>
+
+  <section class={`${block} ${card} p-6 md:p-10 ${link}`}>
+    <div class="mx-auto max-w-2xl text-center text-lg">
+      <p class="font-bold text-heading">{after.label}</p>
+      <p class="mt-2">{after.lead}</p>
+    </div>
+    <ul class="mt-8 grid gap-3 md:grid-cols-3">
+      {
+        after.items.map((item, i) => (
+          <li class="flex items-center gap-4 rounded-2xl border-2 border-primary p-5 md:flex-col md:text-center">
+            <Icon name={afterIcons[i]} class={`h-8 w-8 shrink-0 ${accent}`} />
+            <span class="font-semibold text-heading" set:html={item} />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-3 rounded-2xl bg-blue-50 p-5 text-center text-lg font-semibold text-heading dark:bg-slate-800">
+      {after.foundation}
+    </p>
+    <p class="mx-auto mt-8 max-w-2xl text-center text-lg">{after.start}</p>
+  </section>
+</div>
