@@ -1,0 +1,114 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  cabinet: { lead: string; places: string[]; limit: string; verdict: string };
+  chain: { lead: string; intro: string; steps: string[]; gap: string[]; stuck: string };
+  graph: { reason: string; lead: string; search: string; answer: string; ai: string; matters: string };
+}
+
+const { cabinet, chain, graph } = Astro.props;
+
+const placeIcons = ['tabler:server', 'tabler:notebook', 'tabler:folders'];
+const card = 'rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+const block = 'mt-16 md:mt-24';
+---
+
+<div class="mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+  <section>
+    <p class="mx-auto max-w-2xl text-center text-lg">{cabinet.lead}</p>
+    <ul class="mt-8 grid gap-3 md:grid-cols-3">
+      {
+        cabinet.places.map((place, i) => (
+          <li class={`${card} flex items-center gap-4 p-5 md:flex-col md:text-center`}>
+            <Icon name={placeIcons[i]} class="h-8 w-8 shrink-0 text-primary dark:text-blue-300" />
+            <span class="font-medium">{place}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mx-auto mt-8 max-w-2xl text-center text-lg">{cabinet.limit}</p>
+    <p
+      class="mx-auto mt-6 max-w-3xl text-balance rounded-2xl border-2 border-dashed border-primary/50 p-6 text-center text-xl font-semibold text-heading"
+    >
+      {cabinet.verdict}
+    </p>
+  </section>
+
+  <section class={block}>
+    <p class="mx-auto max-w-3xl text-center text-lg">{chain.lead}</p>
+    <p class="mx-auto mt-4 max-w-2xl text-center text-lg font-semibold text-heading">{chain.intro}</p>
+    <ol class="mt-8 grid gap-2 lg:grid-cols-5 lg:gap-6">
+      {
+        chain.steps.map((step, i) => (
+          <li class="relative flex flex-col items-center gap-2 lg:items-stretch">
+            <div
+              class:list={[
+                'flex w-full max-w-xs flex-1 items-center justify-center rounded-2xl border-2 border-primary p-4 text-center font-bold lg:max-w-none',
+                i < 2 ? 'bg-primary text-white' : 'border-dashed text-heading',
+              ]}
+            >
+              {step}
+            </div>
+            {i < chain.steps.length - 1 && (
+              <Icon
+                name="tabler:arrow-down"
+                class="h-5 w-5 shrink-0 text-primary dark:text-blue-300 lg:absolute lg:-right-[1.375rem] lg:top-1/2 lg:-translate-y-1/2 lg:-rotate-90"
+              />
+            )}
+          </li>
+        ))
+      }
+    </ol>
+    <div class={`${card} mx-auto mt-8 max-w-3xl space-y-4 p-6 text-center md:p-8`}>
+      <p class="text-lg font-semibold text-heading">{chain.gap[0]}</p>
+      <p>{chain.gap[1]}</p>
+    </div>
+    <p
+      class="mx-auto mt-6 max-w-3xl rounded-2xl bg-blue-50 p-6 text-center text-xl font-bold text-heading dark:bg-slate-800"
+    >
+      {chain.stuck}
+    </p>
+  </section>
+
+  <section class={block}>
+    <p class="mx-auto max-w-2xl text-center text-lg">{graph.reason}</p>
+    <svg
+      viewBox="0 0 400 220"
+      class="mx-auto mt-8 h-auto w-full max-w-md text-primary dark:text-blue-300"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path d="M200 110 80 45M200 110 320 45M200 110 80 175M200 110 320 175M80 45H320M80 175H320" opacity="0.5"></path>
+      <g class="fill-white dark:fill-slate-900">
+        <circle cx="200" cy="110" r="34"></circle>
+        <circle cx="80" cy="45" r="28"></circle>
+        <circle cx="320" cy="45" r="28"></circle>
+        <circle cx="80" cy="175" r="28"></circle>
+        <circle cx="320" cy="175" r="28"></circle>
+      </g>
+      <Icon name="tabler:bulb" x="180" y="90" width="40" height="40" />
+      <Icon name="tabler:users" x="64" y="29" width="32" height="32" />
+      <Icon name="tabler:git-branch" x="304" y="29" width="32" height="32" />
+      <Icon name="tabler:calendar-event" x="64" y="159" width="32" height="32" />
+      <Icon name="tabler:certificate" x="304" y="159" width="32" height="32" />
+    </svg>
+    <p class="mx-auto mt-8 max-w-3xl text-center text-lg">{graph.lead}</p>
+    <div class="mt-8 grid gap-6 md:grid-cols-5">
+      <div class={`${card} flex gap-4 p-6 md:col-span-2`}>
+        <Icon name="tabler:search" class="h-7 w-7 shrink-0 text-muted" />
+        <p class="text-lg">{graph.search}</p>
+      </div>
+      <div class="flex gap-4 rounded-2xl border-2 border-primary bg-blue-50 p-6 dark:bg-slate-900 md:col-span-3">
+        <Icon name="tabler:message-check" class="h-7 w-7 shrink-0 text-primary dark:text-blue-300" />
+        <p class="text-lg font-semibold text-heading">{graph.answer}</p>
+      </div>
+    </div>
+    <div class="mx-auto mt-12 max-w-3xl space-y-4 text-center text-lg">
+      <p set:html={graph.ai} />
+      <p class="font-semibold text-heading">{graph.matters}</p>
+    </div>
+  </section>
+</div>
