@@ -1,60 +1,156 @@
 ---
-import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
-import Content from '~/components/widgets/Content.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
+import PartnersPage from '~/components/widgets/PartnersPage.astro';
 
-const metadata = {
-  title: 'OKELAS Partners',
-  description:
-    'The OKELAS partner program is for organizations that want to deliver operational knowledge capabilities to their clients. We are currently recruiting design partners -- no official partners yet.',
+const content = {
+  meta: {
+    title: 'Partners: Manufacturers and Design Partners',
+    description:
+      'Two ways to work with OKELAS: manufacturers bring factory knowledge into one place, and consultancies and integrators join as design partners.',
+  },
+  hero: {
+    tagline: 'Company',
+    title: 'OKELAS Partners',
+    subtitle:
+      'Two ways to work with OKELAS: factories bring their knowledge into one place, and advisory firms build a new capability with us.',
+    cards: [
+      {
+        href: '#factories',
+        icon: 'tabler:building-factory-2',
+        title: 'Manufacturers',
+        text: "You do not want your factory's knowledge to live on personal computers.",
+        button: 'See the program',
+      },
+      {
+        href: '#design-partner',
+        icon: 'tabler:users-group',
+        title: 'Design partners',
+        text: 'Consultancies and integrators who want to create deeper value for manufacturing clients.',
+        button: 'See the program',
+      },
+    ],
+  },
+  factory: {
+    id: 'factories',
+    title: 'An Invitation to Manufacturers',
+    intro:
+      'Transformation starts when every document lives in one place. Knowledge stays with the factory, and that shared data is the base for what comes next.',
+    illustration: 'Documents scattered across several computers, gathered into one shared store',
+    offers: [
+      {
+        icon: 'tabler:server',
+        title: 'OKELAS Free',
+        text: 'Document management, free with no time limit, running on your own server. The default setup is 5 users, sized for ordinary PCs. Factories that commit to plant-wide transformation get unlimited users.',
+      },
+      {
+        icon: 'tabler:bulb',
+        title: 'Knowledge partner',
+        text: 'Build the terminology and knowledge model of your manufacturing operations with OKELAS, working toward AI that understands manufacturing in Vietnam. The first round takes only a few factories. Using Free does not require joining.',
+      },
+    ],
+    table: {
+      title: 'Commitments on both sides',
+      note: 'For the unlimited-user option',
+      left: 'The factory commits',
+      right: 'OKELAS provides',
+      rows: [
+        ['The director signs the commitment and names one owner', 'An unlimited-user license'],
+        [
+          'From a set date, new documents are stored only in OKELAS, rolled out by department',
+          'A rollout plan by department, naming and document type rules',
+        ],
+        [
+          'A server with enough capacity and a backup kept off that machine',
+          'Minimum configuration by size, backup and restore guide',
+        ],
+        ['Monthly reviews for the first 3 months', 'Review sessions with your team'],
+      ],
+    },
+    steps: {
+      title: 'Steps',
+      optional: 'Optional',
+      items: [
+        ['A 30-minute talk', 'Pick the most labor-intensive task.'],
+        ['Commit and install Free', ''],
+        ['Roll out by department', ''],
+        ['Build knowledge or upgrade to a paid edition', ''],
+      ],
+    },
+    scope: {
+      title: 'What Free covers',
+      yes: 'Included',
+      no: 'Not included',
+      has: [
+        'Central document storage',
+        'Online editing',
+        'Version control',
+        'Document templates',
+        'Sharing',
+        'Search by document name and content',
+      ],
+      lacks: ['AI features', 'Approval chains', 'Copilot', 'Knowledge graph queries'],
+      note: 'Free comes with no support SLA.',
+    },
+    data: {
+      title: 'Your data',
+      lines: [
+        'Free runs at your site and sends no usage data to OKELAS. Backups are your responsibility.',
+        'For knowledge partners, OKELAS uses data only with written consent for each specific purpose.',
+      ],
+    },
+    button: 'Request a conversation',
+    href: '/en/contact?utm_source=factory',
+  },
+  design: {
+    title: 'We Are Recruiting Design Partners',
+    lead: [
+      'We are building a partner program -- and are currently recruiting our first design partners.',
+      'The OKELAS partner program is built for organizations that want to deliver operational knowledge capabilities to their clients, with OKELAS as the underlying platform.',
+      'This is not a standard software reseller model -- it is a collaboration to create new value.',
+    ],
+    status: [
+      'OKELAS currently has no official partners. We are actively recruiting design partners -- organizations willing to help shape the product, the market, and the partnership model from the earliest stage.',
+      'This is not a reseller relationship.',
+    ],
+    criteriaTitle: "A design partner who fits what we're looking for is an organization that:",
+    criteria: [
+      ['tabler:building-factory', 'Serves manufacturing SMEs in Vietnam or the broader Southeast Asia region'],
+      ['tabler:puzzle', 'Wants to add process and operational knowledge consulting to its service portfolio'],
+      ['tabler:message-circle', 'Is willing to contribute real customer feedback to jointly develop the product'],
+      ['tabler:stack-2', 'Wants to build a differentiating capability -- not just represent another software product'],
+    ],
+    modelTitle: 'Partnership Model',
+    model: [
+      'The design partner relationship is not about reselling software. It is a collaboration to jointly build a new capability layer -- in which both parties co-own the outcome and the methodology.',
+      'Design partners participate in shaping how OKELAS is deployed, packaged, and taken to market.',
+    ],
+    diagram: {
+      label:
+        'Design partner and OKELAS both connect to the operational knowledge capability, co-owning the outcome and the methodology',
+      core: ['Operational knowledge capability'],
+      sub: ['co-owned outcome', 'and methodology'],
+    },
+    audience: ['Implementation consultants', 'Management consulting firms', 'Systems integrators'],
+    audienceText:
+      "If you are an implementation consultant, management consulting firm, or systems integrator looking to create deeper value for your manufacturing clients -- we'd like to talk.",
+    ctaTitle: 'Interested in Partnering?',
+    ctaText:
+      'Reach out to start a conversation. We are looking for partners who share the same view on the value of operational knowledge.',
+    button: 'Contact us',
+    href: '/en/contact?utm_source=design-partner',
+  },
+  faq: {
+    title: 'Frequently asked questions',
+    items: [
+      ['Is Free really free?', 'Yes, with no time limit. Hardware and operation are yours.'],
+      ['Can we use it without a plant-wide commitment?', 'Yes, with the 5-user setup.'],
+      [
+        'Do we need an IT team?',
+        'You need one person who can install and back up a server, or ask OKELAS for options.',
+      ],
+      ['How do we upgrade to a paid edition?', 'Talk to OKELAS for an assessment and a quote.'],
+    ],
+  },
 };
 ---
 
-<Layout metadata={metadata} translationId="about-partners">
-  <HeroText
-    tagline="Company"
-    title="OKELAS Partners"
-    subtitle="We are building a partner program -- and are currently recruiting our first design partners."
-  />
-
-  <Content
-    content={`
-      <p>The OKELAS partner program is built for organizations that want to deliver operational knowledge capabilities to their clients, with OKELAS as the underlying platform. This is not a standard software reseller model -- it is a collaboration to create new value.</p>
-
-      <h2>We Are Recruiting Design Partners</h2>
-
-      <p>OKELAS currently has no official partners. We are actively recruiting design partners -- organizations willing to help shape the product, the market, and the partnership model from the earliest stage. This is not a reseller relationship.</p>
-
-      <p>A design partner who fits what we're looking for is an organization that:</p>
-      <ul>
-        <li>Serves manufacturing SMEs in Vietnam or the broader Southeast Asia region</li>
-        <li>Wants to add process and operational knowledge consulting to its service portfolio</li>
-        <li>Is willing to contribute real customer feedback to jointly develop the product</li>
-        <li>Wants to build a differentiating capability -- not just represent another software product</li>
-      </ul>
-
-      <h2>Partnership Model</h2>
-
-      <p>The design partner relationship is not about reselling software. It is a collaboration to jointly build a new capability layer -- in which both parties co-own the outcome and the methodology. Design partners participate in shaping how OKELAS is deployed, packaged, and taken to market.</p>
-
-      <p>If you are an implementation consultant, management consulting firm, or systems integrator looking to create deeper value for your manufacturing clients -- we'd like to talk.</p>
-    `}
-  />
-
-  <CallToAction
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Contact Us',
-        href: '/contact',
-        icon: 'tabler:mail',
-      },
-    ]}
-  >
-    <Fragment slot="title">Interested in Partnering?</Fragment>
-    <Fragment slot="subtitle">
-      Reach out to start a conversation. We are looking for partners who share the same view on the value of operational knowledge.
-    </Fragment>
-  </CallToAction>
-</Layout>
+<PartnersPage language="en" content={content} />
