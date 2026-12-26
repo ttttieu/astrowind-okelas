@@ -1,0 +1,301 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Item {
+  title: string;
+  note: string;
+}
+
+interface Props {
+  definition: { name: string; forWho: string; fromLabel: string; from: string[]; toLabel: string; to: string[] };
+  layers: {
+    title: string;
+    appsLabel: string;
+    apps: string[];
+    coreLabel: string;
+    links: string[];
+    coreResult: string;
+    orgLabel: string;
+    org: string[];
+  };
+  chain: { title: string; whereLabel: string; steps: (Item & { where: string })[] };
+  identity: { isTitle: string; is: string[]; notTitle: string; not: Item[]; compare: Item[] };
+  example: {
+    title: string;
+    note: string;
+    event: string;
+    beforeTitle: string;
+    before: string[];
+    afterTitle: string;
+    after: string[];
+  };
+  parts: { title: string; note: string; items: (Item & { tag: string })[] };
+  cycle: { title: string; steps: string[]; pillarsLabel: string; pillars: string[] };
+  principles: { title: string; items: string[]; pathLabel: string; path: string[] };
+  audience: { title: string; items: string[] };
+}
+
+const { definition, layers, chain, identity, example, parts, cycle, principles, audience } = Astro.props;
+
+const linkIcons = ['tabler:users', 'tabler:route', 'tabler:file-text', 'tabler:calendar-event', 'tabler:certificate'];
+const chainIcons = [
+  'tabler:list-check',
+  'tabler:route-2',
+  'tabler:calendar-event',
+  'tabler:certificate',
+  'tabler:bulb',
+  'tabler:player-play',
+];
+const partIcons = [
+  'tabler:layout-grid',
+  'tabler:affiliate',
+  'tabler:message-chatbot',
+  'tabler:building-factory-2',
+  'tabler:flask',
+];
+
+const card = 'rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+const strong = 'rounded-2xl border-2 border-primary bg-blue-50 dark:bg-slate-800';
+const chip = 'rounded-full border border-gray-200 dark:border-slate-700 px-4 py-1.5 text-sm font-medium';
+const block = 'mt-16 md:mt-24';
+const accent = 'text-primary dark:text-blue-300';
+const amber = 'text-amber-600 dark:text-amber-400';
+const h2 = 'text-center font-heading text-2xl font-bold tracking-tight text-heading md:text-3xl';
+const label = 'text-sm font-bold uppercase tracking-wider';
+---
+
+<div class="mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+  <section>
+    <div class="rounded-2xl bg-primary p-6 text-center text-white md:p-8">
+      <p class="font-heading text-2xl font-bold md:text-3xl">{definition.name}</p>
+      <p class="mt-2 text-lg">{definition.forWho}</p>
+    </div>
+    <div class="mt-4 grid items-stretch gap-3 md:grid-cols-[1fr_auto_1.3fr]">
+      <div class={`${card} p-5`}>
+        <p class={`${label} text-muted`}>{definition.fromLabel}</p>
+        <ul class="mt-3 space-y-2">
+          {definition.from.map((item) => <li class="rounded-lg bg-gray-100 px-3 py-2 dark:bg-slate-800">{item}</li>)}
+        </ul>
+      </div>
+      <Icon
+        name="tabler:arrow-right"
+        class={`h-8 w-8 rotate-90 self-center justify-self-center md:rotate-0 ${accent}`}
+      />
+      <div class={`${strong} p-5`}>
+        <p class={`${label} ${accent}`}>{definition.toLabel}</p>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+          {
+            definition.to.map((item) => (
+              <li class="flex items-center rounded-lg bg-white px-3 py-2 font-semibold text-heading dark:bg-slate-900">
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class={block}>
+    <h2 class={h2}>{layers.title}</h2>
+    <div class={`${card} mt-8 p-5`}>
+      <p class={`${label} text-center text-muted`}>{layers.appsLabel}</p>
+      <ul class="mt-3 flex flex-wrap justify-center gap-2">
+        {layers.apps.map((app) => <li class={chip}>{app}</li>)}
+      </ul>
+    </div>
+    <Icon name="tabler:arrows-vertical" class={`mx-auto my-2 h-7 w-7 ${accent}`} />
+    <div class={`${strong} p-5 md:p-8`}>
+      <p class="text-center font-heading text-xl font-bold text-heading md:text-2xl">{layers.coreLabel}</p>
+      <ul class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-5">
+        {
+          layers.links.map((item, i) => (
+            <li class="flex flex-col items-center gap-2 rounded-xl bg-white p-4 text-center dark:bg-slate-900">
+              <Icon name={linkIcons[i]} class={`h-7 w-7 ${accent}`} />
+              <span class="font-semibold">{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-5 rounded-xl bg-primary p-3 text-center font-semibold text-white">{layers.coreResult}</p>
+    </div>
+    <Icon name="tabler:arrows-vertical" class={`mx-auto my-2 h-7 w-7 ${accent}`} />
+    <div class={`${card} p-5`}>
+      <p class={`${label} text-center text-muted`}>{layers.orgLabel}</p>
+      <ul class="mt-3 flex flex-wrap justify-center gap-2">
+        {layers.org.map((item) => <li class={chip}>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class={block}>
+    <h2 class={h2}>{chain.title}</h2>
+    <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        chain.steps.map((step, i) => (
+          <li class={`${card} flex flex-col p-5`}>
+            <div class="flex items-center gap-3">
+              <Icon name={chainIcons[i]} class={`h-7 w-7 shrink-0 ${accent}`} />
+              <span class="text-lg font-bold text-heading">{step.title}</span>
+              <span class="ml-auto text-sm font-bold text-muted">{i + 1}</span>
+            </div>
+            <p class="mt-3 flex-1">{step.note}</p>
+            <p class="mt-4 border-t border-dashed border-gray-300 pt-3 text-sm text-muted dark:border-slate-600">
+              <span class="font-semibold">{chain.whereLabel}</span> {step.where}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class={block}>
+    <div class="grid gap-4 md:grid-cols-2">
+      <div class={`${strong} p-6`}>
+        <h2 class="flex items-center gap-3 font-heading text-2xl font-bold text-heading">
+          <Icon name="tabler:circle-check" class={`h-8 w-8 ${accent}`} />{identity.isTitle}
+        </h2>
+        <ul class="mt-5 space-y-3">
+          {
+            identity.is.map((item) => (
+              <li class="flex gap-3 rounded-xl bg-white p-4 font-semibold text-heading dark:bg-slate-900">
+                <Icon name="tabler:check" class={`mt-0.5 h-5 w-5 shrink-0 ${accent}`} />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class={`${card} p-6`}>
+        <h2 class="flex items-center gap-3 font-heading text-2xl font-bold text-heading">
+          <Icon name="tabler:ban" class={`h-8 w-8 ${amber}`} />{identity.notTitle}
+        </h2>
+        <ul class="mt-5 space-y-3">
+          {
+            identity.not.map((item) => (
+              <li class="flex gap-3 rounded-xl bg-gray-50 p-4 dark:bg-slate-800">
+                <Icon name="tabler:x" class={`mt-0.5 h-5 w-5 shrink-0 ${amber}`} />
+                <div>
+                  <p class="font-semibold text-heading">{item.title}</p>
+                  <p class="text-sm text-muted">{item.note}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    <ul class="mt-4 grid gap-3 md:grid-cols-3">
+      {
+        identity.compare.map((item, i) => (
+          <li class={`${i === 2 ? strong : card} p-4 text-center`}>
+            <p class="font-bold text-heading">{item.title}</p>
+            <p class="text-muted">{item.note}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class={block}>
+    <h2 class={h2}>{example.title}</h2>
+    <p class="mt-2 text-center text-sm text-muted">{example.note}</p>
+    <p class={`${card} mx-auto mt-6 w-fit px-5 py-3 text-center font-semibold text-heading`}>{example.event}</p>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      {
+        [
+          { title: example.beforeTitle, items: example.before, box: card, color: amber },
+          { title: example.afterTitle, items: example.after, box: strong, color: accent },
+        ].map((side) => (
+          <div class={`${side.box} p-5`}>
+            <p class={`${label} ${side.color}`}>{side.title}</p>
+            <ol class="mt-4 space-y-2">
+              {side.items.map((item, i) => (
+                <li class="flex gap-3">
+                  <span class={`font-bold ${side.color}`}>{i + 1}</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class={block}>
+    <h2 class={h2}>{parts.title}</h2>
+    <p class="mt-2 text-center text-muted">{parts.note}</p>
+    <ul class="mt-8 flex flex-wrap justify-center gap-4">
+      {
+        parts.items.map((part, i) => (
+          <li
+            class={`${card} flex w-full flex-col items-center gap-2 p-5 text-center sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)]`}
+          >
+            <Icon name={partIcons[i]} class={`h-8 w-8 ${accent}`} />
+            <p class="font-bold text-heading">{part.title}</p>
+            <p class="flex-1">{part.note}</p>
+            <p class="rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-primary dark:bg-slate-800 dark:text-blue-300">
+              {part.tag}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class={block}>
+    <h2 class={h2}>{cycle.title}</h2>
+    <ol class="mt-8 flex flex-wrap items-center justify-center gap-2">
+      {
+        cycle.steps.map((step, i) => (
+          <li class="flex items-center gap-2">
+            <span class="rounded-full border-2 border-primary px-4 py-2 font-bold text-heading">{step}</span>
+            <Icon
+              name={i === cycle.steps.length - 1 ? 'tabler:refresh' : 'tabler:arrow-right'}
+              class={`h-5 w-5 ${accent}`}
+            />
+          </li>
+        ))
+      }
+    </ol>
+    <p class="mt-8 text-center font-semibold text-heading">{cycle.pillarsLabel}</p>
+    <ul class="mt-3 flex flex-wrap justify-center gap-2">
+      {cycle.pillars.map((pillar) => <li class={chip}>{pillar}</li>)}
+    </ul>
+  </section>
+
+  <section class={block}>
+    <h2 class={h2}>{principles.title}</h2>
+    <ul class="mt-8 flex flex-wrap justify-center gap-3">
+      {
+        principles.items.map((item) => (
+          <li class={`${card} flex items-center gap-2 px-4 py-3 font-medium`}>
+            <Icon name="tabler:point-filled" class={`h-4 w-4 shrink-0 ${accent}`} />
+            <span>{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8 text-center font-semibold text-heading">{principles.pathLabel}</p>
+    <ol class="mt-3 flex flex-col items-center justify-center gap-2 md:flex-row">
+      {
+        principles.path.map((step, i) => (
+          <li class="flex flex-col items-center gap-2 md:flex-row">
+            <span class="rounded-xl bg-blue-50 px-5 py-3 font-semibold text-heading dark:bg-slate-800">{step}</span>
+            {i < principles.path.length - 1 && (
+              <Icon name="tabler:arrow-right" class={`h-5 w-5 rotate-90 md:rotate-0 ${accent}`} />
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class={`${block} ${card} p-6 md:p-8`}>
+    <h2 class={h2}>{audience.title}</h2>
+    <ul class="mt-6 flex flex-wrap justify-center gap-3">
+      {audience.items.map((item) => <li class={`${chip} text-base`}>{item}</li>)}
+    </ul>
+  </section>
+</div>
