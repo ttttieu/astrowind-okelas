@@ -328,11 +328,8 @@ async def submit_contact(request_data: dict) -> dict:
     if not assessment_id:
         raise HTTPException(status_code=400, detail="assessment_id required")
 
-    return {
-        "status": "success",
-        "message": "Contact information received. We will contact you soon.",
-        "submission_id": submission_id,
-    }
+    # This fallback has no storage, so it must not report success.
+    raise HTTPException(status_code=503, detail="Contact storage is not available")
 
 
 @app.get("/health")

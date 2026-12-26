@@ -1,0 +1,39 @@
+---
+interface Props {
+  label: string;
+  core: string[];
+  sub: string[];
+}
+const { label, core, sub } = Astro.props;
+---
+
+<svg viewBox="0 0 320 250" role="img" aria-label={label} class="mx-auto mt-8 h-auto w-full max-w-lg font-sans">
+  <g class="stroke-primary" stroke-width="2" fill="none">
+    <path d="M78 58v30q0 12 12 12h58q12 0 12 12v20M242 58v30q0 12-12 12h-58q-12 0-12 12"></path>
+  </g>
+  <g class="fill-white stroke-primary dark:fill-slate-900" stroke-width="2">
+    <rect x="11" y="10" width="134" height="48" rx="24"></rect>
+    <rect x="175" y="10" width="134" height="48" rx="24"></rect>
+  </g>
+  <rect x="10" y="132" width="300" height="108" rx="16" class="fill-primary"></rect>
+  <g text-anchor="middle" class="fill-heading" font-size="14" font-weight="700">
+    <text x="78" y="39">Design partner</text>
+    <text x="242" y="39">OKELAS</text>
+  </g>
+  <g text-anchor="middle" fill="#fff">
+    {
+      core.map((line) => (
+        <text x="160" y="170" font-size="15" font-weight="700">
+          {line}
+        </text>
+      ))
+    }
+    {
+      sub.map((line, i) => (
+        <text x="160" y={198 + i * 19} font-size="13">
+          {line}
+        </text>
+      ))
+    }
+  </g>
+</svg>

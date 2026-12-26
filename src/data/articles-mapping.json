@@ -1910,6 +1910,11 @@
         "category": "trending",
         "url": "/en/insights/trending/from-music-notation-to-ai-how-organizations-represent-knowledge"
       }
+    },
+    {
+      "translationId": "about-partners",
+      "vi": { "slug": "doi-tac", "category": "page", "url": "/gioi-thieu/doi-tac" },
+      "en": { "slug": "partners", "category": "page", "url": "/en/about/partners" }
     }
   ]
 }

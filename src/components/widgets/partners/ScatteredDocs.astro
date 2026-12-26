@@ -1,0 +1,38 @@
+---
+const { label } = Astro.props;
+const computers = [20, 120, 220];
+---
+
+<svg
+  viewBox="0 0 600 300"
+  role="img"
+  aria-label={label}
+  class="mx-auto h-auto w-full max-w-2xl text-primary dark:text-blue-300"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {
+    computers.map((y, i) => (
+      <g transform={`translate(30 ${y})`}>
+        <rect width="88" height="54" rx="6" />
+        <path d="M34 54v10M54 54v10M24 66h40" />
+        <path d={['M16 12h18l8 8v22H16z', 'M46 10h18l8 8v24H46z', 'M28 14h18l8 8v20H28z'][i]} />
+        {i === 0 && <path d="M50 16h16l6 6v20H50z" />}
+      </g>
+    ))
+  }
+  <g stroke-dasharray="4 8" opacity="0.7">
+    <path d="M136 50C270 50 290 135 410 140"></path>
+    <path d="M136 150H410"></path>
+    <path d="M136 250C270 250 290 165 410 160"></path>
+  </g>
+  <path d="M398 132l14 9-13 8M398 142l14 8-14 8M397 153l15 7-13 10"></path>
+  <g transform="translate(430 85)">
+    <ellipse cx="65" cy="18" rx="65" ry="18"></ellipse>
+    <path d="M0 18v95c0 10 29 18 65 18s65-8 65-18V18M0 50c0 10 29 18 65 18s65-8 65-18M0 82c0 10 29 18 65 18s65-8 65-18"
+    ></path>
+  </g>
+</svg>

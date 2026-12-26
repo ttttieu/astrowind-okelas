@@ -2054,8 +2054,7 @@ async function dbInsertLead(lead) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_KEY;
   if (!url || !key) {
-    console.warn('[db] Supabase not configured — lead not persisted');
-    return null;
+    throw new Error('Supabase not configured — lead not persisted');
   }
   const res = await fetch(`${url}/rest/v1/leads`, {
     method: 'POST',
@@ -2807,12 +2806,12 @@ export default async function handler(req, res) {
         assessment_readiness_index: assessment_readiness_index != null ? Number(assessment_readiness_index) : null,
       };
 
-      // Save to Supabase — failure is logged but does NOT block Telegram
+      // Save to Supabase — on failure Telegram is still tried, but the request reports an error
       let saved = null;
       try {
         saved = await dbInsertLead(lead);
       } catch (dbErr) {
-        console.error('[contact] DB error (non-fatal):', dbErr.message);
+        console.error('[contact] DB error:', dbErr.message);
       }
 
       // Telegram is awaited so Vercel does not terminate before the request completes
@@ -2827,10 +2826,16 @@ export default async function handler(req, res) {
         console.error('[contact] Telegram error (non-fatal):', tgErr.message);
       }
 
+      if (!saved) {
+        return res.status(500).json({
+          error: language === 'en' ? 'Could not save your information' : 'Không lưu được thông tin',
+        });
+      }
+
       return res.status(200).json({
         status: 'success',
         message: language === 'en' ? 'Contact information received' : 'Đã nhận thông tin liên hệ',
-        lead_id: saved?.id || null,
+        lead_id: saved.id || null,
       });
     }
 
@@ -2900,7 +2905,7 @@ export default async function handler(req, res) {
       try {
         saved = await dbInsertLead(lead);
       } catch (dbErr) {
-        console.error('[contact-form] DB error (non-fatal):', dbErr.message);
+        console.error('[contact-form] DB error:', dbErr.message);
       }
 
       try {
@@ -2909,10 +2914,16 @@ export default async function handler(req, res) {
         console.error('[contact-form] Telegram error (non-fatal):', tgErr.message);
       }
 
+      if (!saved) {
+        return res.status(500).json({
+          error: lang === 'en' ? 'Could not save your information' : 'Không lưu được thông tin',
+        });
+      }
+
       return res.status(200).json({
         status: 'success',
         message: lang === 'en' ? 'Contact information received' : 'Đã nhận thông tin liên hệ',
-        lead_id: saved?.id || null,
+        lead_id: saved.id || null,
       });
     }
 

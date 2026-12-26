@@ -1,60 +1,202 @@
 ---
-import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
-import Content from '~/components/widgets/Content.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
+import PartnersPage from '~/components/widgets/PartnersPage.astro';
 
-const metadata = {
-  title: 'Đối Tác OKELAS',
-  description:
-    'Chương trình đối tác OKELAS dành cho các tổ chức muốn mang năng lực tri thức vận hành đến khách hàng. Hiện đang tuyển design partner — chưa có đối tác chính thức nào.',
+const content = {
+  meta: {
+    title: 'Đối Tác: Nhà Máy Sản Xuất và Design Partner',
+    description:
+      'Hai cách cùng đi với OKELAS: nhà máy sản xuất đưa tri thức về một nơi, đơn vị tư vấn và tích hợp trở thành design partner để cùng xây dựng năng lực mới.',
+  },
+  hero: {
+    tagline: 'Giới Thiệu',
+    title: 'Đối Tác OKELAS',
+    subtitle:
+      'Hai cách cùng đi với OKELAS: nhà máy đưa tri thức về một nơi, và đơn vị tư vấn cùng xây dựng năng lực mới.',
+    cards: [
+      {
+        href: '#nha-may',
+        icon: 'tabler:building-factory-2',
+        title: 'Nhà máy sản xuất',
+        text: 'Muốn tri thức của nhà máy không nằm trên máy cá nhân.',
+        button: 'Xem chương trình',
+      },
+      {
+        href: '#design-partner',
+        icon: 'tabler:users-group',
+        title: 'Design partner',
+        text: 'Đơn vị tư vấn, tích hợp muốn tạo giá trị sâu hơn cho khách hàng sản xuất.',
+        button: 'Xem chương trình',
+      },
+    ],
+  },
+  factory: {
+    id: 'nha-may',
+    title: 'Mời Nhà Máy Sản Xuất Cùng Chuyển Đổi',
+    intro:
+      'Chuyển đổi bắt đầu từ việc mọi văn bản nằm ở một nơi. Tri thức ở lại với nhà máy, và dữ liệu tập trung là nền cho các bước sau.',
+    illustration: 'Tài liệu nằm rải trên nhiều máy, được gom về một kho chung',
+    offers: [
+      {
+        icon: 'tabler:server',
+        title: 'OKELAS Free',
+        text: 'Quản lý tài liệu miễn phí không thời hạn, chạy trên máy chủ của nhà máy. Cấu hình mặc định 5 người dùng, phù hợp máy tính phổ thông. Nhà máy cam kết chuyển đổi toàn bộ được dùng không giới hạn người dùng.',
+      },
+      {
+        icon: 'tabler:bulb',
+        title: 'Đối tác tri thức',
+        text: 'Cùng OKELAS xây dựng bộ thuật ngữ và mô hình tri thức của nghiệp vụ sản xuất, hướng tới AI hiểu sản xuất Việt Nam. Đợt đầu chỉ nhận một số ít nhà máy. Tham gia Free không bắt buộc tham gia phần này.',
+      },
+    ],
+    initiative: {
+      id: 'sang-kien',
+      name: 'Vietnam Manufacturing Knowledge & AI Initiative',
+      intro: [
+        'Dành cho đối tác tri thức: cùng xây dựng ontology sản xuất và thử nghiệm mô hình AI hiểu nghiệp vụ.',
+        'Hiểu được doanh nghiệp trước, rồi mới làm AI thông minh.',
+      ],
+      compareTitle: 'Ontology khác gì so với AI thông thường?',
+      columns: ['Câu hỏi của nhà máy', 'Chỉ dùng LLM và tài liệu', 'Có ontology trong OKELAS'],
+      compare: [
+        ['Một thiết bị có nhiều mã và tên gọi', 'Dễ coi là nhiều đối tượng', 'Một đối tượng, nhiều tên'],
+        ['Lô này dùng nguyên liệu nào?', 'Tìm các đoạn văn liên quan', 'Lần theo quan hệ nguyên liệu → lô → sản phẩm'],
+        ['Ai duyệt, dựa trên gì?', 'Suy đoán từ văn bản', 'Sự kiện kèm người duyệt và bằng chứng'],
+        ['Thông tin AI trích ra có đáng tin?', 'Không phân biệt', 'Thông tin do AI tạo ở trạng thái chờ xác nhận'],
+      ],
+      compareNote: 'Ontology làm rõ đối tượng, quan hệ và trạng thái duyệt. Nó không làm AI chính xác tuyệt đối.',
+      stepsTitle: 'Cách làm việc với một đối tác tri thức',
+      steps: [
+        ['Chọn bài toán', 'Một quy trình và những câu hỏi nhà máy cần trả lời.'],
+        ['Phân loại tài liệu', 'Nhà máy cấp tài liệu được phép dùng, theo từng phạm vi.'],
+        ['Dựng ontology sơ bộ', 'Thuật ngữ và quan hệ, do chuyên gia nhà máy duyệt.'],
+        ['Trích xuất và duyệt', 'AI đề xuất, chuyên gia sửa và xác nhận.'],
+        ['Đánh giá', 'Trả lời các câu hỏi đã chọn, chấm đúng, sai, thiếu.'],
+      ],
+      modelTitle: 'Thử nghiệm mô hình: QLoRA trên Qwen',
+      model: [
+        'Ứng viên đầu tiên là Qwen 3.5 9B. Mô hình nền được chọn sau khi so sánh trên cùng một bộ kiểm tra, kể cả thế hệ Qwen 4.',
+        'Hai tác vụ: trích xuất thực thể, quan hệ theo ontology; và đề xuất ánh xạ, mở rộng ontology.',
+        'Chỉ dùng bản tinh chỉnh khi tốt hơn rõ rệt so với mô hình gốc. Nếu không, ontology và dữ liệu đã duyệt vẫn được giữ.',
+      ],
+      needTitle: 'Nhà máy tham gia cần có',
+      need: ['Một người phụ trách nghiệp vụ', 'Tài liệu được phép dùng', 'Thời gian của chuyên gia để duyệt'],
+      dataTitle: 'Phạm vi dùng dữ liệu',
+      data: [
+        ['Tri thức ngành đã khử định danh', 'Dùng cho ontology và mô hình chung, khi nhà máy đồng ý.'],
+        [
+          'Dữ liệu riêng của doanh nghiệp',
+          'Công thức, công nghệ, khách hàng, giá, hồ sơ thật: chỉ cho chính nhà máy đó, mặc định không huấn luyện.',
+        ],
+        ['Dữ liệu đánh giá', 'Chỉ để đo chất lượng, không đưa vào huấn luyện.'],
+      ],
+      disclosure: [
+        'Bản Free không có tính năng AI. Dùng mô hình trong OKELAS cần bản trả phí.',
+        'Phần cứng chạy mô hình do nhà máy chi trả.',
+      ],
+      link: 'Xem chi tiết sáng kiến',
+    },
+    table: {
+      title: 'Cam kết hai phía',
+      note: 'Áp dụng cho gói không giới hạn người dùng',
+      left: 'Nhà máy cam kết',
+      right: 'OKELAS cung cấp',
+      rows: [
+        ['Giám đốc ký cam kết và chỉ định một người phụ trách', 'License không giới hạn người dùng'],
+        [
+          'Từ ngày đã định, văn bản mới chỉ lưu trong OKELAS, mở dần theo phòng ban',
+          'Kế hoạch triển khai theo phòng ban, quy tắc đặt tên và phân loại tài liệu',
+        ],
+        ['Máy chủ đủ tải và bản sao lưu ngoài máy', 'Cấu hình tối thiểu theo quy mô, hướng dẫn sao lưu và khôi phục'],
+        ['Rà soát hằng tháng trong 3 tháng đầu', 'Buổi rà soát cùng nhà máy'],
+      ],
+    },
+    steps: {
+      title: 'Lộ trình',
+      optional: 'Tùy chọn',
+      items: [
+        ['Trao đổi 30 phút', 'Chọn một việc đang tốn công nhất.'],
+        ['Cam kết và cài đặt Free', ''],
+        ['Mở dần theo phòng ban', ''],
+        ['Xây dựng tri thức hoặc nâng cấp bản trả phí', ''],
+      ],
+    },
+    scope: {
+      title: 'Phạm vi bản Free',
+      yes: 'Có',
+      no: 'Chưa có',
+      has: [
+        'Lưu trữ tài liệu tập trung',
+        'Soạn thảo trực tuyến',
+        'Quản lý phiên bản',
+        'Mẫu tài liệu',
+        'Chia sẻ',
+        'Tìm theo tên và nội dung tài liệu',
+      ],
+      lacks: ['Tính năng AI', 'Chuỗi phê duyệt', 'Copilot', 'Truy vấn đồ thị tri thức'],
+      note: 'Bản Free không kèm cam kết thời gian hỗ trợ (SLA).',
+    },
+    data: {
+      title: 'Dữ liệu của nhà máy',
+      lines: [
+        'Bản Free chạy tại nhà máy và không gửi dữ liệu sử dụng về OKELAS. Nhà máy tự chịu trách nhiệm sao lưu.',
+        'Với đối tác tri thức, OKELAS chỉ dùng dữ liệu khi có đồng ý bằng văn bản cho từng phạm vi.',
+      ],
+    },
+    button: 'Đăng ký trao đổi',
+    href: '/contact?utm_source=factory',
+  },
+  design: {
+    title: 'Chúng Tôi Đang Tuyển Design Partner',
+    lead: [
+      'Chúng tôi đang xây dựng chương trình đối tác — và hiện đang tuyển design partner đầu tiên.',
+      'Chương trình đối tác OKELAS được xây dựng cho các tổ chức muốn mang lại năng lực tri thức vận hành cho khách hàng của mình, với OKELAS là nền tảng công nghệ bên dưới.',
+      'Không phải mô hình reseller phần mềm thông thường — mà là hợp tác tạo ra giá trị mới.',
+    ],
+    status: [
+      'Hiện tại, OKELAS chưa có đối tác chính thức nào. Chúng tôi đang tuyển design partner — những tổ chức sẵn sàng cùng định hình sản phẩm, thị trường và mô hình hợp tác ngay từ giai đoạn đầu tiên.',
+      'Đây không phải quan hệ bán lại phần mềm thông thường.',
+    ],
+    criteriaTitle: 'Design partner phù hợp với chúng tôi là tổ chức:',
+    criteria: [
+      ['tabler:building-factory', 'Đang phục vụ doanh nghiệp sản xuất vừa và nhỏ tại Việt Nam'],
+      ['tabler:puzzle', 'Muốn bổ sung năng lực tư vấn quy trình và tri thức vận hành vào danh mục dịch vụ'],
+      ['tabler:message-circle', 'Sẵn sàng đóng góp phản hồi từ khách hàng thực tế để cùng phát triển sản phẩm'],
+      [
+        'tabler:stack-2',
+        'Muốn xây dựng một lớp năng lực phân biệt — không phải chỉ đại diện bán thêm một phần mềm nữa',
+      ],
+    ],
+    modelTitle: 'Mô Hình Hợp Tác',
+    model: [
+      'Quan hệ design partner không phải về bán lại phần mềm. Đây là hợp tác để cùng xây dựng một lớp năng lực mới — trong đó cả hai bên đều đồng sở hữu kết quả và phương pháp luận.',
+      'Design partner tham gia vào việc định hình cách OKELAS được triển khai, đóng gói và đưa ra thị trường.',
+    ],
+    diagram: {
+      label: 'Design partner và OKELAS cùng nối vào năng lực tri thức vận hành, đồng sở hữu kết quả và phương pháp',
+      core: ['Năng lực tri thức vận hành'],
+      sub: ['đồng sở hữu kết quả', 'và phương pháp'],
+    },
+    audience: ['Tư vấn triển khai', 'Công ty tư vấn quản lý', 'Đơn vị tích hợp hệ thống'],
+    audienceText:
+      'Nếu bạn là tư vấn triển khai, công ty tư vấn quản lý, hoặc đơn vị tích hợp hệ thống đang tìm cách tạo ra giá trị sâu hơn cho khách hàng trong lĩnh vực sản xuất — hãy liên hệ để trao đổi trực tiếp.',
+    ctaTitle: 'Quan Tâm Đến Chương Trình Đối Tác?',
+    ctaText:
+      'Hãy liên hệ để trao đổi. Chúng tôi đang tìm kiếm những đối tác chia sẻ cùng cách nhìn về giá trị tri thức vận hành.',
+    button: 'Liên hệ hợp tác',
+    href: '/contact?utm_source=design-partner',
+  },
+  faq: {
+    title: 'Câu hỏi thường gặp',
+    items: [
+      ['Bản Free có thật sự miễn phí?', 'Có, không thời hạn. Phần cứng và việc vận hành do nhà máy lo.'],
+      ['Không cam kết toàn nhà máy thì có dùng được không?', 'Được, với cấu hình 5 người dùng.'],
+      [
+        'Nhà máy có cần đội IT không?',
+        'Cần một người biết cài đặt và sao lưu máy chủ, hoặc nhờ OKELAS tư vấn phương án.',
+      ],
+      ['Nâng cấp lên bản trả phí thế nào?', 'Trao đổi với OKELAS để khảo sát và báo giá.'],
+    ],
+  },
 };
 ---
 
-<Layout metadata={metadata} translationId="about-partners">
-  <HeroText
-    tagline="Giới Thiệu"
-    title="Đối Tác OKELAS"
-    subtitle="Chúng tôi đang xây dựng chương trình đối tác — và hiện đang tuyển design partner đầu tiên."
-  />
-
-  <Content
-    content={`
-      <p>Chương trình đối tác OKELAS được xây dựng cho các tổ chức muốn mang lại năng lực tri thức vận hành cho khách hàng của mình, với OKELAS là nền tảng công nghệ bên dưới. Không phải mô hình reseller phần mềm thông thường — mà là hợp tác tạo ra giá trị mới.</p>
-
-      <h2>Chúng Tôi Đang Tuyển Design Partner</h2>
-
-      <p>Hiện tại, OKELAS chưa có đối tác chính thức nào. Chúng tôi đang tuyển design partner — những tổ chức sẵn sàng cùng định hình sản phẩm, thị trường và mô hình hợp tác ngay từ giai đoạn đầu tiên. Đây không phải quan hệ bán lại phần mềm thông thường.</p>
-
-      <p>Design partner phù hợp với chúng tôi là tổ chức:</p>
-      <ul>
-        <li>Đang phục vụ doanh nghiệp sản xuất vừa và nhỏ tại Việt Nam</li>
-        <li>Muốn bổ sung năng lực tư vấn quy trình và tri thức vận hành vào danh mục dịch vụ</li>
-        <li>Sẵn sàng đóng góp phản hồi từ khách hàng thực tế để cùng phát triển sản phẩm</li>
-        <li>Muốn xây dựng một lớp năng lực phân biệt — không phải chỉ đại diện bán thêm một phần mềm nữa</li>
-      </ul>
-
-      <h2>Mô Hình Hợp Tác</h2>
-
-      <p>Quan hệ design partner không phải về bán lại phần mềm. Đây là hợp tác để cùng xây dựng một lớp năng lực mới — trong đó cả hai bên đều đồng sở hữu kết quả và phương pháp luận. Design partner tham gia vào việc định hình cách OKELAS được triển khai, đóng gói và đưa ra thị trường.</p>
-
-      <p>Nếu bạn là tư vấn triển khai, công ty tư vấn quản lý, hoặc đơn vị tích hợp hệ thống đang tìm cách tạo ra giá trị sâu hơn cho khách hàng trong lĩnh vực sản xuất — hãy liên hệ để trao đổi trực tiếp.</p>
-    `}
-  />
-
-  <CallToAction
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Liên Hệ',
-        href: '/contact',
-        icon: 'tabler:mail',
-      },
-    ]}
-  >
-    <Fragment slot="title">Quan Tâm Đến Chương Trình Đối Tác?</Fragment>
-    <Fragment slot="subtitle">
-      Hãy liên hệ để trao đổi. Chúng tôi đang tìm kiếm những đối tác chia sẻ cùng cách nhìn về giá trị tri thức vận hành.
-    </Fragment>
-  </CallToAction>
-</Layout>
+<PartnersPage language="vi" content={content} />
