@@ -20,6 +20,13 @@ interface Props {
   };
   chain: { title: string; whereLabel: string; steps: (Item & { where: string })[] };
   identity: { isTitle: string; is: string[]; notTitle: string; not: Item[]; compare: Item[] };
+  editions: {
+    title: string;
+    free: { name: string; tag: string; items: string[] };
+    core: { name: string; tag: string; items: string[]; benefit: string };
+    integrateTitle: string;
+    systems: string[];
+  };
   example: {
     title: string;
     note: string;
@@ -35,7 +42,7 @@ interface Props {
   audience: { title: string; items: string[] };
 }
 
-const { definition, layers, chain, identity, example, parts, cycle, principles, audience } = Astro.props;
+const { definition, layers, chain, identity, editions, example, parts, cycle, principles, audience } = Astro.props;
 
 const linkIcons = ['tabler:users', 'tabler:route', 'tabler:file-text', 'tabler:calendar-event', 'tabler:certificate'];
 const chainIcons = [
@@ -195,6 +202,48 @@ const label = 'text-sm font-bold uppercase tracking-wider';
         ))
       }
     </ul>
+  </section>
+
+  <section class={block}>
+    <h2 class={h2}>{editions.title}</h2>
+    <div class="mt-8 grid items-stretch gap-3 md:grid-cols-[1fr_auto_2fr]">
+      <div class={`${card} flex flex-col items-center justify-center p-6 text-center`}>
+        <p class="font-heading text-xl font-bold text-heading">{editions.free.name}</p>
+        <p class={`${label} mt-1 text-muted`}>{editions.free.tag}</p>
+        <ul class="mt-4 w-full space-y-2">
+          {
+            editions.free.items.map((item) => (
+              <li class="rounded-lg bg-gray-100 px-3 py-3 font-semibold dark:bg-slate-800">{item}</li>
+            ))
+          }
+        </ul>
+      </div>
+      <Icon
+        name="tabler:arrow-right"
+        class={`h-8 w-8 rotate-90 self-center justify-self-center md:rotate-0 ${accent}`}
+      />
+      <div class={`${strong} p-6 text-center`}>
+        <p class="font-heading text-xl font-bold text-heading">{editions.core.name}</p>
+        <p class={`${label} mt-1 ${accent}`}>{editions.core.tag}</p>
+        <ul class="mt-4 grid grid-cols-2 gap-2">
+          {
+            editions.core.items.map((item) => (
+              <li class="flex items-center justify-center rounded-lg bg-white px-3 py-3 font-semibold text-heading dark:bg-slate-900">
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4 rounded-xl bg-primary p-3 font-semibold text-white">{editions.core.benefit}</p>
+      </div>
+    </div>
+    <Icon name="tabler:arrows-vertical" class={`mx-auto my-2 h-7 w-7 ${accent}`} />
+    <div class="rounded-2xl border-2 border-dashed border-primary/50 p-5 text-center">
+      <p class="font-semibold text-heading">{editions.integrateTitle}</p>
+      <ul class="mt-3 flex flex-wrap justify-center gap-2">
+        {editions.systems.map((system) => <li class={chip}>{system}</li>)}
+      </ul>
+    </div>
   </section>
 
   <section class={block}>
