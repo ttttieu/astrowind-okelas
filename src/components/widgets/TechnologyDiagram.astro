@@ -1,0 +1,132 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  kvm: {
+    title: string;
+    lead: string;
+    contrast: string[];
+    nodes: string[];
+    graph: string;
+    why: string;
+    without: string;
+  };
+  sandbox: {
+    title: string;
+    lead: string;
+    sources: string[];
+    definition: string;
+    teamLead: string;
+    actions: string[];
+    difference: string;
+  };
+  copilot: {
+    title: string;
+    lead: string;
+    roles: { label: string; text: string }[];
+    result: string;
+    unknown: string;
+  };
+}
+
+const { kvm, sandbox, copilot } = Astro.props;
+
+const nodeIcons = ['tabler:route', 'tabler:calendar-event', 'tabler:certificate', 'tabler:users', 'tabler:user-check'];
+const actionIcons = ['tabler:route', 'tabler:search', 'tabler:checkup-list'];
+const card = 'rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+const strong = 'rounded-2xl border-2 border-primary bg-blue-50 dark:bg-slate-800';
+const block = 'mt-16 md:mt-24';
+const accent = 'text-primary dark:text-blue-300';
+const h2 = 'text-center font-heading text-2xl font-bold tracking-tight text-heading md:text-3xl';
+---
+
+<div class="mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+  <section>
+    <Icon name="tabler:affiliate" class={`mx-auto mb-3 h-10 w-10 ${accent}`} />
+    <h2 class={h2}>{kvm.title}</h2>
+    <p class="mx-auto mt-4 max-w-3xl text-center text-lg">{kvm.lead}</p>
+    <div class="mx-auto mt-8 grid max-w-3xl gap-4 md:grid-cols-2">
+      <div class={`${card} flex items-center gap-4 p-5`}>
+        <Icon name="tabler:x" class="h-7 w-7 shrink-0 text-muted" />
+        <p class="text-lg">{kvm.contrast[0]}</p>
+      </div>
+      <div class={`${strong} flex items-center gap-4 p-5`}>
+        <Icon name="tabler:check" class={`h-7 w-7 shrink-0 ${accent}`} />
+        <p class="text-lg font-semibold text-heading">{kvm.contrast[1]}</p>
+      </div>
+    </div>
+    <ul class="mt-8 grid gap-3 md:grid-cols-5">
+      {
+        kvm.nodes.map((node, i) => (
+          <li class={`${card} flex items-center gap-4 p-4 md:flex-col md:text-center`}>
+            <Icon name={nodeIcons[i]} class={`h-8 w-8 shrink-0 ${accent}`} />
+            <span class="font-medium">{node}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <Icon name="tabler:arrow-down" class={`mx-auto my-3 h-7 w-7 ${accent}`} />
+    <p class="mx-auto max-w-3xl rounded-2xl bg-primary p-5 text-center text-lg font-semibold text-white">
+      {kvm.graph}
+    </p>
+    <div class="mx-auto mt-8 max-w-3xl space-y-4 text-center text-lg">
+      <p>{kvm.why}</p>
+      <p class="font-semibold text-heading">{kvm.without}</p>
+    </div>
+  </section>
+
+  <section class={block}>
+    <Icon name="tabler:flask" class={`mx-auto mb-3 h-10 w-10 ${accent}`} />
+    <h2 class={h2}>{sandbox.title}</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-center text-lg">{sandbox.lead}</p>
+    <div class="mx-auto mt-8 grid max-w-3xl gap-4 md:grid-cols-2">
+      <div class={`${card} flex items-center gap-4 p-5`}>
+        <Icon name="tabler:presentation" class="h-7 w-7 shrink-0 text-muted" />
+        <p class="text-lg">{sandbox.sources[0]}</p>
+      </div>
+      <div class={`${strong} flex items-center gap-4 p-5`}>
+        <Icon name="tabler:database" class={`h-7 w-7 shrink-0 ${accent}`} />
+        <p class="text-lg font-semibold text-heading">{sandbox.sources[1]}</p>
+      </div>
+    </div>
+    <p class={`${card} mx-auto mt-4 max-w-3xl p-6 text-center text-lg`}>{sandbox.definition}</p>
+    <p class="mt-10 text-center text-lg font-semibold text-heading">{sandbox.teamLead}</p>
+    <ol class="mt-6 grid gap-3 md:grid-cols-3">
+      {
+        sandbox.actions.map((action, i) => (
+          <li class={`${card} flex items-center gap-4 p-5 md:flex-col md:text-center`}>
+            <Icon name={actionIcons[i]} class={`h-8 w-8 shrink-0 ${accent}`} />
+            <span class="font-medium">{action}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="mx-auto mt-8 max-w-3xl text-center text-lg font-semibold text-heading">{sandbox.difference}</p>
+  </section>
+
+  <section class={block}>
+    <Icon name="tabler:message-chatbot" class={`mx-auto mb-3 h-10 w-10 ${accent}`} />
+    <h2 class={h2}>{copilot.title}</h2>
+    <p class="mx-auto mt-4 max-w-3xl text-center text-lg">{copilot.lead}</p>
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      {
+        copilot.roles.map((role, i) => (
+          <div class={`${i === 0 ? strong : card} p-6 text-center`}>
+            <Icon
+              name={i === 0 ? 'tabler:circle-check' : 'tabler:ban'}
+              class={`mx-auto h-9 w-9 ${i === 0 ? accent : 'text-amber-600 dark:text-amber-400'}`}
+            />
+            <h3 class="mt-3 text-xl font-bold text-heading">{role.label}</h3>
+            <p class="mt-2 text-lg">{role.text}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class={`${card} mx-auto mt-8 max-w-3xl p-6 text-center text-lg`}>{copilot.result}</p>
+    <p
+      class="mx-auto mt-4 max-w-3xl rounded-2xl bg-blue-50 p-6 text-center text-lg font-semibold text-heading dark:bg-slate-800"
+    >
+      {copilot.unknown}
+    </p>
+  </section>
+</div>
