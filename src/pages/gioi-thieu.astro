@@ -7,7 +7,6 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 const content = {
   definition: {
     name: 'Organization Knowledge Operating System',
-    forWho: 'Hệ điều hành tri thức tổ chức cho doanh nghiệp sản xuất vừa và nhỏ',
     fromLabel: 'Từ vận hành dựa trên',
     from: ['Tài liệu rời rạc', 'Trí nhớ cá nhân', 'Kinh nghiệm chủ quan'],
     toLabel: 'Sang vận hành dựa trên',
@@ -107,7 +106,7 @@ const content = {
   },
   editions: {
     title: 'Bắt đầu từ Free, mở rộng với Core',
-    free: { name: 'OKELAS Free Edition', tag: 'Bước đầu số hóa', items: ['DMS'] },
+    free: { name: 'OKELAS Free Edition', tag: 'Bước đầu số hóa', items: ['DMS + ONLYOFFICE'] },
     core: {
       name: 'OKELAS Core',
       tag: 'Tích hợp sẵn',
@@ -126,46 +125,21 @@ const content = {
       'Mở Excel',
       'Gọi trưởng ca, tìm biên bản kiểm tra',
       'Hỏi người có kinh nghiệm',
+      'Dò nguyên nhân thủ công qua nhiều nơi',
       'Cách xử lý nằm lại trong email',
     ],
+    beforeResult: 'Tìm nguyên nhân: lâu, phụ thuộc người nhớ việc',
     afterTitle: 'Theo cách tiếp cận của OKELAS',
     after: [
       'Ghi nhận sự kiện',
       'Gắn với lô hàng, công đoạn, SOP, người phụ trách, hồ sơ',
-      'Rõ bước tiếp theo và người phê duyệt',
+      'Truy vết theo liên kết để tìm nguyên nhân',
+      'Rõ bước xử lý và người phê duyệt',
       'Cách xử lý thành tri thức cho lần sau',
     ],
-  },
-  parts: {
-    title: 'OKELAS có thể gồm',
-    note: 'Không cần tất cả ngay từ ngày đầu',
-    items: [
-      {
-        title: 'OKELAS Core',
-        note: 'Quy trình, workflow, sự kiện, bằng chứng, phân quyền',
-        tag: 'Nền tảng',
-      },
-      {
-        title: 'Knowledge Graph',
-        note: 'Nối tri thức với con người, quy trình, quyết định',
-        tag: 'Liên kết tri thức',
-      },
-      {
-        title: 'Copilot / Agent',
-        note: 'AI trong workflow, có nhiệm vụ và quyền hạn rõ',
-        tag: 'Lớp AI',
-      },
-      {
-        title: 'ERPNext + ERP Knowledge Graph',
-        note: 'Xương sống giao dịch và hiểu cấu trúc ERP',
-        tag: 'Khi đã sẵn sàng',
-      },
-      {
-        title: 'ERP Sandbox',
-        note: 'Thử thay đổi trước khi áp dụng lên ERP đang chạy',
-        tag: 'Khi đã sẵn sàng',
-      },
-    ],
+    afterResult: 'Tìm nguyên nhân: nhanh hơn nhiều lần',
+    traceTitle: 'Đường truy vết trên dữ liệu đã liên kết',
+    trace: ['Lô lệch thông số', 'Công đoạn', 'SOP đang áp dụng', 'Người phụ trách', 'Hồ sơ liên quan', 'Nguyên nhân'],
   },
   cycle: {
     title: 'Bắt đầu và cải tiến theo vòng lặp',
@@ -186,14 +160,24 @@ const content = {
   },
   audience: {
     title: 'Dành cho ai',
-    items: [
-      'CEO, chủ doanh nghiệp, ban điều hành',
-      'Thực phẩm, chế biến, thủy sản, trà',
-      'Ngành yêu cầu ISO/GMP',
-      'Nhiều SOP nhưng thực thi không đều',
-      'Chuẩn bị hoặc đã có ERP',
-      'Muốn dùng AI, chưa chắc đã sẵn sàng',
+    industriesLabel: 'Ngành sản xuất',
+    industries: [
+      'Cơ khí chế tạo',
+      'Hàng dân dụng',
+      'Điện tử',
+      'Thực phẩm, chế biến',
+      'Thủy sản',
+      'Trà',
+      'Dược phẩm',
+      'Mỹ phẩm',
+      'Thiết bị y tế',
+      'Hóa chất',
+      'Bao bì',
+      'Phụ tùng',
+      'Ngành khác theo ISO/GMP',
     ],
+    signsLabel: 'Phù hợp khi',
+    items: ['Nhiều SOP nhưng thực thi không đều', 'Chuẩn bị hoặc đã có ERP', 'Muốn dùng AI, chưa chắc đã sẵn sàng'],
   },
 };
 
