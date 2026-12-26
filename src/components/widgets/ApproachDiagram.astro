@@ -1,0 +1,78 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  reality: string;
+  small: { title: string; lead: string; intro: string; fixes: string[] };
+  tools: { lead: string; items: string[]; foundation: string };
+  readiness: { lead: string; answer: string };
+  deployment: string;
+}
+
+const { reality, small, tools, readiness, deployment } = Astro.props;
+
+const fixIcons = ['tabler:file-check', 'tabler:flag-check', 'tabler:archive'];
+const toolIcons = ['tabler:arrows-exchange', 'tabler:sparkles'];
+const card = 'rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+const block = 'mt-16 md:mt-24';
+const accent = 'text-primary dark:text-blue-300';
+---
+
+<div class="mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+  <p
+    class="mx-auto max-w-3xl text-balance rounded-2xl border-2 border-dashed border-primary/50 p-6 text-center text-xl font-semibold text-heading"
+  >
+    {reality}
+  </p>
+
+  <section class={block}>
+    <h2 class="text-balance text-center font-heading text-2xl font-bold tracking-tight text-heading md:text-3xl">
+      {small.title}
+    </h2>
+    <p class="mx-auto mt-4 max-w-2xl text-center text-lg">{small.lead}</p>
+    <p class="mt-8 text-center text-lg font-semibold text-heading">{small.intro}</p>
+    <ul class="mt-6 grid gap-3 md:grid-cols-3">
+      {
+        small.fixes.map((fix, i) => (
+          <li class={`${card} flex items-center gap-4 p-5 md:flex-col md:text-center`}>
+            <Icon name={fixIcons[i]} class={`h-8 w-8 shrink-0 ${accent}`} />
+            <span class="font-medium">{fix}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class={block}>
+    <p class="mx-auto max-w-2xl text-center text-lg">{tools.lead}</p>
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      {
+        tools.items.map((item, i) => (
+          <div class={`${card} flex flex-col items-center gap-3 p-6 text-center`}>
+            <Icon name={toolIcons[i]} class={`h-9 w-9 ${accent}`} />
+            <p class="text-lg">{item}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-4 rounded-2xl bg-primary p-6 text-center text-lg font-semibold text-white">{tools.foundation}</p>
+  </section>
+
+  <section class={block}>
+    <p class="mx-auto max-w-3xl text-center text-lg">{readiness.lead}</p>
+    <Icon name="tabler:arrow-down" class={`mx-auto my-3 h-7 w-7 ${accent}`} />
+    <p
+      class="mx-auto max-w-2xl rounded-2xl border-2 border-primary bg-blue-50 p-6 text-center text-xl font-bold text-heading dark:bg-slate-800"
+    >
+      {readiness.answer}
+    </p>
+  </section>
+
+  <section class={`${block} ${card} p-6 text-center md:p-8`}>
+    <div class={`mb-4 flex justify-center gap-6 ${accent}`}>
+      <Icon name="tabler:server" class="h-10 w-10" />
+      <Icon name="tabler:cloud" class="h-10 w-10" />
+    </div>
+    <p class="mx-auto max-w-3xl text-lg">{deployment}</p>
+  </section>
+</div>
