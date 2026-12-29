@@ -1915,6 +1915,19 @@
       "translationId": "about-partners",
       "vi": { "slug": "doi-tac", "category": "page", "url": "/gioi-thieu/doi-tac" },
       "en": { "slug": "partners", "category": "page", "url": "/en/about/partners" }
+    },
+    {
+      "translationId": "ai-engineer-hiring-vs-ai-readiness",
+      "vi": {
+        "slug": "doanh-nghiep-tuyen-ky-su-ai-hay-chua-hieu-bai-toan-cua-minh",
+        "category": "trending",
+        "url": "/insights/trending/doanh-nghiep-tuyen-ky-su-ai-hay-chua-hieu-bai-toan-cua-minh"
+      },
+      "en": {
+        "slug": "hiring-an-ai-engineer-is-not-the-same-as-ai-readiness",
+        "category": "trending",
+        "url": "/en/insights/trending/hiring-an-ai-engineer-is-not-the-same-as-ai-readiness"
+      }
     }
   ]
 }
