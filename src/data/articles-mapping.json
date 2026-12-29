@@ -1928,6 +1928,19 @@
         "category": "trending",
         "url": "/en/insights/trending/hiring-an-ai-engineer-is-not-the-same-as-ai-readiness"
       }
+    },
+    {
+      "translationId": "digital-architecture-before-more-software",
+      "vi": {
+        "slug": "nhieu-phan-mem-tot-chua-chac-la-he-thong-van-hanh-tot",
+        "category": "trending",
+        "url": "/insights/trending/nhieu-phan-mem-tot-chua-chac-la-he-thong-van-hanh-tot"
+      },
+      "en": {
+        "slug": "many-good-applications-do-not-make-a-good-operating-system",
+        "category": "trending",
+        "url": "/en/insights/trending/many-good-applications-do-not-make-a-good-operating-system"
+      }
     }
   ]
 }
