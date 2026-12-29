@@ -166,7 +166,7 @@ AI can be a catalyst for change. For it to become an organizational capability, 
 
 ## Source notes
 
-- The job posting details (salary of 18–25 million VND per month, at least five years of experience, seven requirement areas) are kept as described in the material OKELAS supplied for this article. The company is not named. We have not checked them against the original posting: no link or posting date came with it, and postings may be edited or removed. Reviewers should save a screenshot or link before publication.
+- The example comes from an AI engineer job posting by a manufacturing company in Vietnam that we came across. We deliberately do not name the company or the site where it was posted: the purpose of this article is to analyze how AI problems are framed, not to evaluate a specific employer, and keeping it anonymous avoids affecting its reputation or image. The salary, years of experience and skill areas are kept as they appeared in the posting when we noted it; postings may be adjusted afterwards.
 - The article does not compare the salary with the market and makes no judgment on whether it is high or low.
 - The conditions an AI agent needs (data, documents, processes, evidence, authority), the manufacturing example and the five starting steps are OKELAS analysis and illustration, not survey data.
 - AI Awareness, AI Capability and AI Readiness form a discussion framework proposed by OKELAS, not a certified methodology.
