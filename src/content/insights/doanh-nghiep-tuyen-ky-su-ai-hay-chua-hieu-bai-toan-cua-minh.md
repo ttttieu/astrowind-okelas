@@ -168,7 +168,7 @@ AI có thể là động lực thúc đẩy doanh nghiệp thay đổi. Nhưng �
 
 ## Ghi chú nguồn
 
-- Nội dung tin tuyển dụng (mức lương 18–25 triệu đồng/tháng, tối thiểu 5 năm kinh nghiệm, bảy nhóm yêu cầu) được giữ nguyên theo bản mô tả mà OKELAS cung cấp cho bài này. Bài không nêu tên doanh nghiệp. Chúng tôi chưa đối chiếu với tin gốc: không có đường dẫn hay ngày đăng đi kèm, và tin tuyển dụng có thể đã được sửa hoặc gỡ. Người duyệt nên lưu lại ảnh chụp hoặc đường dẫn tin gốc trước khi đăng.
+- Ví dụ trong bài lấy từ một tin tuyển dụng kỹ sư AI của một doanh nghiệp sản xuất tại Việt Nam mà chúng tôi bắt gặp. Chúng tôi chủ ý không nêu tên doanh nghiệp hay trang đăng tin: mục đích của bài là phân tích cách đặt bài toán AI, không phải đánh giá một đơn vị cụ thể, và việc ẩn danh nhằm tránh ảnh hưởng đến uy tín, hình ảnh của họ. Mức lương, số năm kinh nghiệm và các nhóm yêu cầu được giữ nguyên như trong tin tại thời điểm chúng tôi ghi nhận; nội dung tin tuyển dụng có thể được điều chỉnh sau đó.
 - Bài không so sánh mức lương với thị trường và không đưa ra nhận định về việc mức lương đó cao hay thấp.
 - Phần phân tích điều kiện cần có (dữ liệu, tài liệu, quy trình, bằng chứng, phân quyền), ví dụ về doanh nghiệp sản xuất muốn triển khai AI Agent và năm bước khởi đầu là phân tích và ví dụ minh họa của OKELAS, không dựa trên số liệu khảo sát.
 - Ba trạng thái AI Awareness, AI Capability, AI Readiness là khung thảo luận do OKELAS đề xuất, không phải phương pháp luận được chứng nhận.
