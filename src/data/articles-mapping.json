@@ -1941,6 +1941,11 @@
         "category": "trending",
         "url": "/en/insights/trending/many-good-applications-do-not-make-a-good-operating-system"
       }
+    },
+    {
+      "translationId": "ai-agent-accounting-access",
+      "vi": { "slug": "cho-ai-dang-nhap-phan-mem-ke-toan", "category": "trending", "url": "/insights/trending/cho-ai-dang-nhap-phan-mem-ke-toan" },
+      "en": { "slug": "ai-agent-logged-in-as-your-accountant", "category": "trending", "url": "/en/insights/trending/ai-agent-logged-in-as-your-accountant" }
     }
   ]
 }
